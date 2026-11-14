@@ -1,92 +1,107 @@
-Speedy Blupi 1 (1998) matching decompilation. Goal: C/C++ source that, compiled with the
-historical toolchain, reproduces BLUPI.EXE machine code exactly. Matching comes first; no SDL,
-no modernization, no renderer changes in matching source.
+# AI Contribution Policy (v4)
 
-The native SDL3 port lives only in `port/` and has its own rules in `port/AGENTS.md`. It compiles `src/` unchanged; never edit `src/` for the port, and never let
-port work change the matching build or its acceptance status.
+AI-assisted contributions are permitted under the conditions below.
+The human contributor remains responsible for the entire contribution,
+including any material generated or modified by AI.
 
-The Free API build (`freeapi/`, freeapi/README.md) compiles `src/` and `games/sb2/src/` unchanged against the
-sibling Free API and Free Direct checkouts. What it lacks is fixed there or in `freeapi/compat/`, never in
-`src/` or `games/*/src/`.
+“AI” includes Large Language Models (“LLMs”) and other generative AI tools,
+such as ChatGPT, Claude, Copilot, and similar systems.
 
-Targets (`targets.json`, `tools/targets.py`, docs/MULTI_GAME.md): every build of the game is a matching
-target `game/edition/language`. `sb1/blupi/us` (BLUPI.EXE) is the primary one; every acceptance number
-refers to it, and tools default to it. Other targets are verified with `tools/verify.py --target` on the
-same `src/`:
-- A target's differences are build-wide defines, set by its entry and defaulted in `def.h`; never per-TU
-  defines. The eGames edition (Speedy Eggbert 1, version 1.1) is the original's own `_EGAMES`; languages are
-  `LANGUAGE_DE` (code) and `LANGUAGE_ACCENTS`, `LANGUAGE_ES`, `LANGUAGE_PT` (data tables). A switch surrounds
-  only code or data that differs in that target's executable and says so in a comment. Branches inherited
-  from the SB2 or Planet Blupi sources that no SB1 executable shows are removed, not kept behind a switch
-  (docs/EGGBERT.md).
-- Only `LANGUAGE_DE` and `VERSION_TEXT` (the title screen's version label, a `def.h` define derived from
-  `_EGAMES`) may appear outside `#if`: the port defines them as run-time calls
-  (`port/games/sb1/game/port_switches.h`). The other switches are used in `#if` only; the port leaves them
-  at their defaults, except `LANGUAGE_ES` (set: it only narrows `¡`, which only Spanish text uses).
-- Write a switch as arithmetic on the constant (`140 - 20 * LANGUAGE_DE`), so the port can bind it at run
-  time. [EVIDENCE] An `if (LANGUAGE_DE)` block changed TreatEventBase's code in the US build; the arithmetic
-  form did not. Keep a form only when the primary report stays byte-identical; otherwise use `#if`.
-- Every change to `src/` for a secondary target keeps the primary report byte-identical, and the relinked
-  image hash unchanged.
-- `tools/cmpfunc.py` and `tools/equivalence.py` are pinned by the certificates: targets with their own
-  inventory (`oracle/<target>/`, from `tools/derive_target.py`) go through `tools/cmpfunc_target.py`.
-- SB2 (`sb2/eggbert/en`) is a separate game: its own tree `games/sb2/src/`, manifest `games/sb2/recon.json`
-  and inventory `oracle/sb2-eggbert-en/` (docs/SB2.md). Speedy Blupi 2 (`sb2/blupi/en|de|fr`) uses
-  `_EGAMES=0` and the whole-file `games/sb2/blupi/` overlay declared by `source_overlays` in targets.json.
-  Logical TU names stay in `games/sb2/src/`; tools/source_tree.py stages the effective tree so quoted
-  includes use edition headers in every TU. Add only files with evidenced edition requirements; the
-  port continues to compile `games/sb2/src/` unchanged. Never edit `src/` for SB2; SB2 source changes only from SB2 binary evidence. Run
-  `tools/crossmap.py --target sb2/eggbert/en --audit` before `--accept`.
-- The Speedy Eggbert Demo and Speedy Eggbert SE Valueware (`sb1/eggbert/demo`, `sb1/eggbert/value`, 2026-11-11) are
-  the Eggbert 1 source built with the original `_DEMO` / `_VALUE` switch. They compile `src/` with `_EGAMES=1` plus the
-  whole-file overlays `games/sb1-eggbert-demo/` and `games/sb1-eggbert-value/`, where those arms are resolved into plain
-  code. Never set `_DEMO=1` for them: in `src/` that name also selects the June 1998 revision (docs/EGGBERT_DEMO.md,
-  docs/EGGBERT_VALUE.md). Change an overlay only from that executable's bytes; `src/` stays as it is.
-- Reaktivniy Egbert v1.1 (Russian) is documentation only (docs/EGGBERT_RU.md, `games/sb1-eggbert-ru/`): its game code is
-  `sb1/eggbert/en`'s, and its other differences are third-party changes made after linking, including a CD check.
-  Never register it as a target, never patch a build to reproduce it, and never run it.
-- Historical targets are matched independently (user policy, 2026-10-24). The matching reconstruction exists to
-  reproduce each original executable, not to compile every edition from one source: Speedy Blupi 1, Speedy
-  Eggbert 1, Speedy Blupi 2 and Speedy Eggbert 2 (and their language and demo builds) are optimized separately.
-  Share a matching source file only while the evidence shows the originals were the same; where editions need
-  different implementations, declarations, headers or translation-unit context, give them edition-specific
-  source rather than many conditional macros or compiler steering. No edition may be made to lose STRICT
-  coverage so another can gain; an EQUIVALENT fallback for one edition is a temporary research state.
-  Report progress per executable, never as a combined metric. Edition-specific source still needs historical
-  evidence: no dummy declarations, synthetic functions or meaningless changes that steer symbol numbering.
-  The SDL3 port (`port/`) keeps its own shared architecture and is not bound to the matching source layout.
+This policy applies to all project content, including source code, tests,
+build scripts, configuration, documentation, examples, assets, commit
+messages, pull or merge request descriptions, and issue reports.
 
-Hard rules:
-- `assets/` is immutable original material; `external/` holds read-only reference repos
-  (planetblupi, sb2-decomp, free-eggbert). Never modify, clean or commit either. Every original game binary or
-  download belongs in `assets/` (downloaded editions in `assets/downloads/`, e.g. the 1998 demo), never in
-  `C:\tools`, which holds only toolchains and tools.
-- Never execute any original executable: BLUPI.EXE, EGAMES.EXE, Eggbert2.exe and every language build,
-  installers and launchers (UNWISE.EXE, gbrowser.exe, setup), or programs from the ISOs. Per the user's
-  2026-10-19 runtime authorization, rebuilt game executables may be smoke-tested
-  with cnc-ddraw, in an isolated build/ copy of the data. Bound each run, close its
-  process, and keep runtime evidence separate from strict/equivalence proofs.
-- Historical toolchains live under `C:\tools` (msvc5_rtm, msvc5_sp2, msvc5_sp3, msvc5_cc_*,
-  msvc5_link_*, msvc6_rtm, dx5sdk, dx6sdk, dx61sdk, ghidra_*). Treat them as read-only. Run cl.exe with
-  TMP/TEMP pointed at a directory inside this repo (e.g. `build/tmp`).
-- No binary patching, no copied original bytes / `__asm _emit` in source, no artificial
-  constructs whose only purpose is to force bytes. Masked/normalized equality is never a
-  strict match; report it as what it is.
-- Generated data, disassembly, objects and scratch work go under ignored `build/` or
-  `scratch/`. Commit only small canonical inputs, focused scripts and concise docs.
-- Separate proven facts from hypotheses in docs ([EVIDENCE] / [HYPOTHESIS] / [OPEN]).
-- Do not run git commit; the supervisor integrates. Do not leave background processes running.
-- Host safety (the PC froze twice from too many concurrent sandboxed processes): run shell commands one at a
-  time and to completion - no parallel/background shell sessions, no fanning out several compile loops at once.
-  All compiles go through tools/msvc.py, which enforces a machine-wide cap (BLUPI_COMPILE_SLOTS, default 6);
-  never call cl.exe directly. Keep BLUPI_JOBS / permute --jobs at their defaults.
-- Matching loop: candidate in scratch -> `tools/verify.py --tu src/X.cpp=<candidate>` (docs/WORKFLOW.md). When a
-  function does not match, consult msvc5kb/README.md (`msvc5kb/tools/kb.py hints <func>`) before guessing; Blood II
-  rules are hypotheses until confirmed on SB1. Record verified compiler findings and negatives in the catalog.
-- sound.cpp compiles as its historical path `F:\Profil\sound.cpp` (temporary drive mapping, docs/research/BUILD_PATH.md).
-  Inside the Codex sandbox the mapping is denied: "gate INCOMPLETE" for sound.cpp is expected there. Never add
-  `#line` or other source changes for build-path strings, and never map drives yourself. The SB2 builds record
-  `D:\Blupi\Profil\` and `D:\Blupi\Profil egames 2\`; the user allowed creating those folders on D: for one
-  compile at a time (2026-10-22), through tools/buildpath.py only, removing what it created.
-- Python: use `.pyenv\python.exe` (repo-local, ignored PyPy 3.11 with pefile + capstone 5.0.3).
-  Prefer a few focused scripts over frameworks.
+## Authorization to make changes
+
+AI must act only as an advisor unless a human explicitly authorizes it
+to make changes for a defined task or scope.
+
+In its advisory role, AI may analyze existing content, explain code and
+architecture, research external documentation, identify possible issues,
+and propose solutions or draft text for human consideration. It must not
+apply changes to the project.
+
+A human instruction to implement or fix something within a defined scope
+authorizes the edits reasonably necessary for that task. Separate approval
+is not required for every individual edit within that scope.
+
+A request for advice, review, explanation, or a proposal does not authorize
+changes. If the authorization is unclear, AI must ask before making changes.
+If additional work falls outside the authorized scope, AI must obtain
+further authorization.
+
+Authorization to edit does not by itself authorize pushing, publishing,
+or merging changes.
+
+## Human understanding and responsibility
+
+The human contributor must review the complete contribution, including
+all AI-generated or AI-modified content.
+
+Before submitting the contribution, the human contributor must:
+
+- Understand the changes and their effects.
+- Be able to explain their purpose, behavior, and relevant design choices.
+- Verify factual claims and confirm that reported issues actually exist.
+- Perform appropriate validation and inspect the actual results.
+- Correct or remove errors, unnecessary changes, and other deficiencies.
+- Be able to address review feedback and correct problems in the contribution.
+
+AI-generated explanations, another person's approval, or passing automated
+checks do not replace the contributor's own understanding.
+
+AI-assisted changes must not be submitted or merged if the human contributor
+does not understand them. If the contributor cannot adequately evaluate or
+explain a change, they must obtain the necessary understanding or remove
+that change before proceeding.
+
+These responsibilities apply equally to contributions made without AI.
+
+## Git commits
+
+AI must not create Git commits, amend commits, rewrite commit history,
+or sign commits. This prohibition applies whether performed directly
+or indirectly through tools, scripts, APIs, or other automation.
+
+Operations that create or rewrite commits must be performed by a human.
+
+AI may propose commit messages for human review. The human must verify
+that the final message accurately describes the changes and must perform
+the commit operation themselves.
+
+Permission to modify project content does not waive this restriction.
+
+## Quality, provenance, and licensing
+
+AI output must be treated as unverified material.
+
+The human contributor must evaluate the contribution for correctness,
+maintainability, security, and compliance with project requirements.
+
+Using AI does not establish the origin, ownership, or licensing status
+of its output. The contributor must ensure that they have the necessary
+rights to contribute all included material and preserve any required
+attribution and notices.
+
+Contributors must not describe AI-generated material as entirely
+human-authored.
+
+## Disclosure and submission
+
+Pull and merge requests must state whether AI was used to generate or
+modify contribution content. If it was, briefly describe its role,
+the affected parts, and the validation performed.
+
+By submitting a contribution, the human contributor confirms that they
+understand and accept responsibility for it, have the necessary rights
+to contribute it under the project's applicable license terms, and have
+complied with this policy.
+
+## Project-specific instructions
+
+Additional project-specific instructions may be provided in `AI.md`.
+That file is optional.
+
+Those instructions supplement this policy. They do not by themselves
+authorize edits or waive the requirements for human understanding,
+human responsibility, or human-performed commits.
