@@ -1,0 +1,19 @@
+// Android build of the CNA port (cna_port/README.md, "Android"). Derived from port/android/build.gradle.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // Build output in the repository's ignored build/ folder.
+    layout.buildDirectory = file("${rootDir}/../../build/cna-android/${project.name}")
+}

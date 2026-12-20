@@ -1,0 +1,32 @@
+# The browser package (cna_port/web/README.txt): the page, its loader, the five programs and the SoundFont,
+# in OUT (a folder any static web server can serve). No game data. Run by the cna_web_package target.
+# Inputs: BUILD (the web build tree), WEB (cna_port/web), PORT (port/), CNA (the CNA checkout), SOUNDFONT,
+# VERSION, OUT.
+file(REMOVE_RECURSE "${OUT}")
+file(MAKE_DIRECTORY "${OUT}/soundfont")
+foreach(f index.html loader.js style.css serve.py)
+    file(COPY "${WEB}/${f}" DESTINATION "${OUT}")
+endforeach()
+file(READ "${WEB}/README.txt" readme)
+string(REPLACE "@VERSION@" "${VERSION}" readme "${readme}")
+file(WRITE "${OUT}/README.txt" "${readme}")
+foreach(program blupi-cna blupi2-cna eggbert-demo-cna eggbert-value-cna blupi-demo-cna)
+    file(MAKE_DIRECTORY "${OUT}/${program}")
+    foreach(ext js wasm)
+        if(NOT EXISTS "${BUILD}/${program}.${ext}")
+            message(FATAL_ERROR "${BUILD}/${program}.${ext} is missing: build the programs first")
+        endif()
+        file(COPY "${BUILD}/${program}.${ext}" DESTINATION "${OUT}/${program}")
+    endforeach()
+endforeach()
+if(EXISTS "${SOUNDFONT}")
+    file(COPY_FILE "${SOUNDFONT}" "${OUT}/soundfont/soundfont.sf2")
+    get_filename_component(sf_dir "${SOUNDFONT}" DIRECTORY)
+    file(COPY_FILE "${sf_dir}/documentation/LICENSE.txt" "${OUT}/soundfont/LICENSE-GeneralUser-GS.txt")
+endif()
+# Licences: the port (GPLv3, the SDL3 port's COPYING.txt), the third-party notices, CNA, SDL.
+file(COPY_FILE "${PORT}/release/COPYING.txt" "${OUT}/COPYING.txt")
+file(COPY_FILE "${WEB}/../release/THIRD_PARTY.txt" "${OUT}/THIRD_PARTY.txt")
+file(COPY_FILE "${CNA}/LICENSE" "${OUT}/LICENSE-CNA.txt")
+file(COPY_FILE "${CNA}/third_party/SDL/LICENSE.txt" "${OUT}/LICENSE-SDL3.txt")
+message(STATUS "web package: ${OUT}")
