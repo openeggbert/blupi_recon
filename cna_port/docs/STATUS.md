@@ -229,6 +229,38 @@ Mac with Xcode, which this environment does not have. To be built by the owner o
 - Desktop session: `blupi-cna` ran on the owner's Wayland desktop for 176 s at 143 presents per second
   (the display's rate) with 3,517 game frames (20 per second), and quit cleanly.
 
+## Processor time (0.1.0 after the two savings, 2026-12-20)
+
+[EVIDENCE] Speedy Blupi 1 US, 640×480 window on a private display refreshing about 39 times a second,
+OPENGL33, Ryzen 7 PRO 7840U, processor time of the whole process in percent of one core. The machine is
+shared with other agents: the same run repeated spreads by 1–2 points.
+
+- The game itself is cheap: a tick under 0.005 ms, the composition of a frame 0.09–0.10 ms
+  (`--verbose`); 800 ticks without a window take 0.4 s of processor time, loading included.
+- **Unchanged frames.** The host converted and uploaded every frame handed over, although the launcher
+  presents at the display rate and the game changes its frame at most 20 times a second (more often only
+  with smooth motion or a moving cursor). An equal frame is now recognised (`memcmp`) and drawn from the
+  texture already uploaded. On the title screen 1 of 1,563 frames was uploaded; in a run that ends in the
+  attract demo, 476 of 2,947 (smooth motion: 805 of 2,896).
+- **Waiting.** CNA has no blocking wait for events, and the host slept in slices of 2 ms with a CNA frame
+  after each: about 500 CNA frames a second while waiting for a tick. Slices of 10 ms cut that to about
+  100; the audio queue (70 ms) stays fed, and the last frame of a wait still runs at the tick's deadline.
+
+| Run | SDL3 port | CNA before | CNA after |
+|---|---|---|---|
+| Title screen, display rate, 40 s | 6.6 %, 7.2 % | 8.6 % | 7.5 % |
+| Title screen, once per tick (`--present tick`), 40 s | 4.7 %, 4.9 % | 9.1 % | 6.9 %, 5.6 % |
+| Attract demo (s 52–72), display rate | 11.2 % | 11.9 %, 9.7 %, 9.6 % | 8.8 %, 9.3 %, 9.0 % |
+| Attract demo, once per tick | 6.9 % | 8.5 %, 9.5 %, 10.0 % | 7.2 %, 8.1 %, 8.0 % |
+| Attract demo, smooth motion | — | 9.8 % | 9.6 % |
+| No GPU (HEADLESS), no vsync, 40 s | — | 24.4 % at 176 presents/s (1.39 ms each) | 23.5 % at 196 presents/s (1.20 ms each) |
+
+The MIDI music is not what remains: without a SoundFont the title screen costs 4.6 % (SDL3) and 5.5 %
+(CNA) instead of 4.8 % and 5.6 %. After both changes: Linux 102 headless and 56 windowed tests pass (every
+presented frame equal to the uploaded one); Windows under Wine, every renderer that presents, 0 frames
+differ; web (WEBGL2, five programs with the attract demo) passes; the Android build succeeds (not run on
+the emulator again).
+
 ## What the tests compare, and what they do not
 
 - The golden traces are the SDL3 port's (`port/tests/golden`), recorded from the SDL3 port, whose frames

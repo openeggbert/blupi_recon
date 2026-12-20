@@ -699,6 +699,10 @@ void shutdown()
     if (g_game)
     {
         cna::RecordPresentCheck(g_game->PresentChecks(), g_game->PresentMismatches(), g_game->PresentFailure());
+        char text[120];
+        snprintf(text, sizeof(text), "CNA: %ld frames handed over, %ld uploaded (the others unchanged)",
+                 g_game->FramesSet(), g_game->FramesUploaded());
+        log_debug(text);
         g_cursor.reset();
         g_cursorTexture.reset();
         g_game.reset();
@@ -749,9 +753,15 @@ bool wait_event(Event& event, uint64_t timeoutNs)
         }
         const uint64_t now = now_ns();
         if (now >= deadline || !g_game || g_game->Ended()) return false;
+        // CNA has no blocking wait for events (IPlatform::PollEvents only), so the wait sleeps in slices
+        // and runs a CNA frame after each. 10 ms keeps the audio queue (70 ms, audio_cna.cpp) fed and
+        // a pressed key at most 10 ms late; the last frame runs at the deadline, so every event before
+        // the next tick still reaches the game before that tick. Slices of 2 ms woke CNA 500 times a
+        // second and cost more processor time than the presentation (cna_port/docs/STATUS.md).
+        constexpr uint64_t k_sliceMs = 10;
         const uint64_t left = (deadline - now) / 1000000;
         WaitScope wait;
-        sleep_ms(left > 2 ? 2 : (unsigned)(left == 0 ? 1 : left));
+        sleep_ms(left > k_sliceMs ? (unsigned)k_sliceMs : (unsigned)(left == 0 ? 1 : left));
     }
 }
 
