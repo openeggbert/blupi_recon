@@ -108,6 +108,9 @@ public:
     long PresentChecks() const { return presentChecks_; }
     long PresentMismatches() const { return presentMismatches_; }
     std::string PresentFailure() const { return presentFailure_; }
+    // Frames handed over by the host, and those of them uploaded (the others were unchanged).
+    long FramesSet() const { return framesSet_; }
+    long FramesUploaded() const { return framesUploaded_; }
 
     // Called once per CNA Update (the audio stream is fed there, cna_port/platform/audio_cna.cpp).
     std::function<void()> onUpdate;
@@ -142,8 +145,11 @@ private:
     std::unique_ptr<Microsoft::Xna::Framework::Graphics::Texture2D> frame_, overlay_;
     std::unique_ptr<Microsoft::Xna::Framework::Graphics::RenderTarget2D> sharp_;
     std::vector<uint8_t> frameRgba_, overlayRgba_;
+    std::vector<uint32_t> frameArgb_;   // the host's last frame, to recognise it when it comes again
     int frameW_ = 0, frameH_ = 0, overlayW_ = 0, overlayH_ = 0;
     bool frameDirty_ = false, overlayDirty_ = false, haveFrame_ = false;
+    int uploadedForWidth_ = 0, uploadedForHeight_ = 0;   // the back buffer size at the last upload
+    long framesSet_ = 0, framesUploaded_ = 0;
     int viewWidth_ = 640, viewHeight_ = 480, frameScale_ = 1;
     bool integerScale_ = false, fullscreen_ = false;
     int outputWidth_ = 0, outputHeight_ = 0;

@@ -37,7 +37,10 @@ of that **unchanged, from where it is**, and implements those headers on CNA:
 exactly the SDL3 port's. CNA is driven one frame at a time with `Game::RunFrameEXT()` (CNAEXT) from the host
 calls: an event poll pumps a CNA frame that does not draw (`BeginDraw` returns false), a present pumps one
 that uploads the composed frame and draws it. CNA's `Update` clock therefore never drives the game; the
-CNA `Game` runs with `IsFixedTimeStep = false` and only carries events, audio and presents. In the
+CNA `Game` runs with `IsFixedTimeStep = false` and only carries events, audio and presents. CNA has no
+blocking wait for events (`IPlatform::PollEvents` only), so while the launcher waits for the next tick the
+host sleeps in slices of at most 10 ms and pumps a CNA frame after each; the last runs at the deadline, so
+every event before a tick still reaches the game before that tick, and the audio queue (70 ms) stays fed. In the
 browser the host yields to the page with Asyncify (`emscripten_sleep`, one animation frame per present),
 as CNA's own Emscripten loop requires.
 
@@ -57,7 +60,10 @@ format every CNA renderer accepts, then draws it with `SpriteBatch` into a back 
 size (`PresentationMode::NativeBackBuffer`): letterboxed or by whole factors, nearest sampling, and for a
 non-whole enlargement first enlarged by the next whole factor into a render target and then reduced with
 linear filtering — the SDL3 host's "sharp" scaling. A texture is unbound from slot 0 before each upload
-(CNA refuses `SetData` on a bound texture).
+(CNA refuses `SetData` on a bound texture). The launcher presents at the display rate, but the game changes
+its frame at most 20 times a second unless smooth motion is on or the cursor moves: a frame equal to the
+last one (compared with `memcmp`) is neither reordered nor uploaded again, only drawn from the texture
+already there, which is uploaded again after a change of the back buffer's size.
 
 **Presentation cost** (`build/cna-linux/tests/cna_bench_present`, Ryzen 7 PRO 7840U, one core): reordering
 the frame costs 0.10 ms at 640×480, 0.21 ms for a 21:9 view, 0.41 ms with 2× images, 1.7 ms with 4× images
@@ -65,7 +71,8 @@ and 3.4 ms for a 21:9 view with 4× images (about 10–12 GB/s). Only the last i
 (half a frame of one core); there the composition of the frame itself and its upload (34 MB per present)
 cost more than the reordering. `SurfaceFormat::Bgr565` (XNA's 16-bit format, the same bit layout as the
 game's RGB565) would not help: the host receives a 32-bit composed frame, and WEBGPU, FNA3D, HEADLESS and
-STUB refuse `Bgr565` textures; `ColorBgraEXT` exists only on DIRECTX9.
+STUB refuse `Bgr565` textures; `ColorBgraEXT` exists only on DIRECTX9. Processor time of whole runs, before
+and after the host skipped unchanged frames and waited in longer slices: `docs/STATUS.md`, "Processor time".
 
 **Audio.** The SDL3 port's mixer (DirectSound semantics: position kept on Stop, a finished buffer replays,
 volume and pan in hundredths of a decibel) and its TinySoundFont MIDI synthesizer, mixed at 44.1 kHz and

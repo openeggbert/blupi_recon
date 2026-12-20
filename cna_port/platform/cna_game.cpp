@@ -208,6 +208,14 @@ void PortGame::SetView(int viewWidth, int height, int frameScale)
 void PortGame::SetFrame(const uint32_t* argb, int width, int height)
 {
     const size_t count = (size_t)width * (size_t)height;
+    framesSet_++;
+    // The host presents at the display rate, but the game changes its frame 20 times a second (more
+    // often only with smooth motion or a moving cursor): a frame equal to the last one keeps the texture
+    // already uploaded, neither converted nor uploaded again.
+    if (haveFrame_ && width == frameW_ && height == frameH_ && frameArgb_.size() == count &&
+        std::memcmp(frameArgb_.data(), argb, count * sizeof(uint32_t)) == 0)
+        return;
+    frameArgb_.assign(argb, argb + count);
     frameRgba_.resize(count * 4);
     ArgbToRgba(argb, frameRgba_.data(), count);
     frameW_ = width;
@@ -319,6 +327,9 @@ void PortGame::Draw(const GameTime& gameTime)
     outputWidth_ = pp.getBackBufferWidthProperty();
     outputHeight_ = pp.getBackBufferHeightProperty();
 
+    // A new back buffer size (the window resized, full screen) may come with a reset device: the frame
+    // kept since the last upload (SetFrame) is uploaded again rather than trusted to have survived.
+    if (haveFrame_ && (outputWidth_ != uploadedForWidth_ || outputHeight_ != uploadedForHeight_)) frameDirty_ = true;
     if (haveFrame_ && frameDirty_)
     {
         EnsureTexture(frame_, frameW_, frameH_);
@@ -326,6 +337,9 @@ void PortGame::Draw(const GameTime& gameTime)
         device.getTexturesProperty()(0, nullptr);
         frame_->SetData(frameRgba_.data(), (int)frameRgba_.size());
         frameDirty_ = false;
+        framesUploaded_++;
+        uploadedForWidth_ = outputWidth_;
+        uploadedForHeight_ = outputHeight_;
     }
     if (overlayDirty_ && overlayW_ > 0)
     {

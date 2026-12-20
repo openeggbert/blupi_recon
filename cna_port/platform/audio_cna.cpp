@@ -30,7 +30,7 @@ namespace
 {
 constexpr int k_rate = 44100;
 // 1024 frames (23 ms) per buffer, three queued: CNA dispatches buffer completion once per frame, and the
-// launcher pumps a frame at least every few milliseconds (host_cna.cpp), so the queue never runs dry.
+// launcher pumps a frame at least every 10 ms (host_cna.cpp wait_event), so the queue never runs dry.
 constexpr int k_chunkFrames = 1024;
 constexpr int k_queued = 3;
 
