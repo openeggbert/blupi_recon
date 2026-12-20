@@ -30,7 +30,7 @@ only; **—** not built.
 | sb1/eggbert/demo | eggbert-demo-cna | T | T | T | T | — | — |
 | sb1/eggbert/value | eggbert-value-cna | T | T | T | T | — | — |
 | sb2/blupi/en | blupi2-cna | T | T | P | P | — | — |
-| sb2/blupi/de | blupi2-cna | T | T | P | P | — | — |
+| sb2/blupi/de | blupi2-cna | T | T | T | P | — | — |
 | sb2/blupi/fr | blupi2-cna | T | T | P | P | — | — |
 | sb2/eggbert/en | blupi2-cna | T | T | T | T | — | — |
 
@@ -126,12 +126,13 @@ a reload starts again from the stored files.
 | Program | Data | WEBGL2 | WEBGPU |
 |---|---|---|---|
 | `blupi-cna` | `sb1-blupi-us` | title, attract demo after 60 s, reload: pass | title, reload: pass |
-| `blupi2-cna` | `sb2-eggbert-en` | pass (attract demo in play) | pass |
+| `blupi2-cna` | `sb2-eggbert-en`; final run `sb2-blupi-de` (recognised as Deutsch) | pass (attract demo in play) | pass |
 | `eggbert-demo-cna` | `sb1-eggbert-demo` | pass | pass |
 | `eggbert-value-cna` | `sb1-eggbert-value` | pass | pass |
 | `blupi-demo-cna` | `sb1-blupi-demo` | pass | pass |
 
-Screenshots and logs: `build/cna-web/check-webgl2/`, `build/cna-web/check-webgpu/`. [OPEN] Firefox and Safari
+Screenshots and logs: `build/cna-web/check-webgl2/`, `build/cna-web/check-webgpu/`; the final run with the
+last code, `build/cna-web/final-WEBGL2/` and `final-WEBGPU/`: all five programs pass with both renderers. [OPEN] Firefox and Safari
 not run; sound in the browser not listened to (CNA: no sound before the first user gesture, 70–130 ms
 latency); multiplayer in the browser not tested.
 
@@ -157,8 +158,9 @@ frames, a screenshot after 12 s.
 
 Note: in the first game started after the emulator booted, Android destroyed and recreated the activity
 after 3 s (`onPause`, `onDestroy`, as a configuration change of the freshly booted system would), and the
-game quit as it does on window close. The script now runs Speedy Blupi 1 once more at the end (see "Final
-test run").
+game quit as it does on window close. This happened again in the final run (90 presents in 3.5 s), and
+Speedy Blupi 1 started a second time in the same session ran its full 400 frames (728 presents in 20.3 s),
+title screen as on the desktop. The other four games: 400 frames each in 20.2–20.6 s.
 
 [OPEN] Not run on a physical device; arm64-v8a libraries built, not run. SDLGPU on Android not run (CNA
 does not qualify it). The touch controls appear in play only and were not exercised by input; the import
@@ -182,11 +184,11 @@ game frames, `--cna-present-check`):
 
 | Renderer | Under Wine | Result |
 |---|---|---|
-| SDLGPU | CNA's DXVK prefix (`~/.wine-cna-d3d11`) | 200 frames compared, 0 differ |
-| DIRECTX9 | DXVK (`scripts/run-wine-dxvk9.sh`, with its DXVK gate) | 195 frames compared, 0 differ |
-| OPENGL33 | Wine's OpenGL on the host's Mesa | 200 frames compared, 0 differ |
-| FNA3D | DXVK prefix | 200 frames compared, 0 differ |
-| SOFTWARE | the port's own presentation (`cna_bugs.md` CNA-1) | 108 frames compared, 0 differ |
+| SDLGPU | CNA's DXVK prefix (`~/.wine-cna-d3d11`) | 199 frames compared, 0 differ |
+| DIRECTX9 | DXVK (`scripts/run-wine-dxvk9.sh`, with its DXVK gate) | 197 frames compared, 0 differ |
+| OPENGL33 | Wine's OpenGL on the host's Mesa | 198 frames compared, 0 differ |
+| FNA3D | DXVK prefix | 199 frames compared, 0 differ |
+| SOFTWARE | the port's own presentation (`cna_bugs.md` CNA-1) | 114 frames compared, 0 differ |
 | HEADLESS, STUB | — | run (no pixels) |
 | OPENGLES3 | — | does not start: "Could not initialize OpenGL / GLES library" |
 
@@ -205,6 +207,27 @@ game frames, `--cna-present-check`):
 
 [OPEN] Prepared (CMake, `apple/Info.iOS.plist.in`, `apple/README.md`), not built: CNA's Apple builds need a
 Mac with Xcode, which this environment does not have. To be built by the owner on a Mac (iPhone 13).
+
+## Regression of the existing builds (nothing outside `cna_port/` changed)
+
+- [EVIDENCE] `git status`: every change is a new file under `cna_port/` or the new `cna_bugs.md`; no file of
+  `src/`, `games/`, `port/`, `freeapi/`, `tools/`, `targets.json`, certificates or oracle inputs is modified.
+  The CNA checkout and its siblings, FNA3D, Free API and Free Direct have no changes (CNA's and meta-gl's
+  untracked `.cache/` existed before this work).
+- [EVIDENCE] **SDL3 port** (`build/port-linux`, unchanged sources): the full suite, 305 tests, with game data.
+  Before the CNA work: 292/305 — the 13 failures were data, not code: the archived Speedy Eggbert 2 folder
+  carries a user mission (`DATA/u001-001.blp`, editor goldens) and the archived Eggbert demo lacks the
+  installer's `INFO001.BLP`/`TIME.BLP` (attract golden). With the corrected test-data views
+  (`build/cna-data/README.txt`): 304/305, and the one remaining (`launcher_discovery_sb2_eggbert`, which
+  hard-links the data elsewhere and so broke on relative symbolic links) passes with hard links; every SB2
+  test was then run again: 147/147.
+- [EVIDENCE] **Free API / FreeDirect** (`build/freeapi-linux`, Speedy Blupi 1): builds; its presentation
+  test (`blupi_presentation_test`) passes (0 mismatched pixels in every case); the game started in an
+  isolated copy of the data (`build/freeapi-linux/smoke`) showed its title screen and was stopped after 8 s.
+- [OPEN] **Matching build**: `tools/verify.py` needs the historical toolchains in `C:\tools`, which this
+  Linux machine does not have; not run. No input of the matching build changed (above).
+- Desktop session: `blupi-cna` ran on the owner's Wayland desktop for 176 s at 143 presents per second
+  (the display's rate) with 3,517 game frames (20 per second), and quit cleanly.
 
 ## What the tests compare, and what they do not
 
