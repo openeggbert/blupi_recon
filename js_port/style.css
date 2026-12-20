@@ -1,0 +1,89 @@
+:root {
+  --bg: #11151c;
+  --panel: #1b212b;
+  --line: #2c3442;
+  --text: #e6e9ef;
+  --muted: #98a2b3;
+  --accent: #f0b429;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { overscroll-behavior: none; }
+
+#menu { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+header h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+.sub { margin: 0 0 1.5rem; color: var(--muted); }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+p { line-height: 1.45; }
+.hint, small { color: var(--muted); }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.game { display: grid; grid-template-columns: 1fr auto auto auto; gap: .75rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.game:last-child { border-bottom: 0; }
+button, .button, select, input {
+  font: inherit; color: var(--text); background: #263040; border: 1px solid var(--line); border-radius: .4rem;
+  padding: .45rem .8rem; cursor: pointer;
+}
+input:not([type]), input[type=text] { cursor: text; }
+button:hover, .button:hover { border-color: var(--muted); }
+.primary { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#drop { margin-top: .75rem; border: 2px dashed var(--line); border-radius: .6rem; padding: 1.2rem; text-align: center; color: var(--muted); }
+#drop.over { border-color: var(--accent); color: var(--text); }
+#chooser { margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+#status { min-height: 1.4em; color: var(--accent); }
+.grid { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1rem; align-items: center; }
+#log { max-height: 14rem; overflow: auto; font-size: .8rem; background: #0b0e13; padding: .5rem; border-radius: .4rem; white-space: pre-wrap; }
+details { margin: .5rem 0; color: var(--muted); }
+footer { color: var(--muted); font-size: .9rem; }
+
+/* The game */
+#stage {
+  position: fixed; inset: 0; background: #000; display: flex; align-items: center; justify-content: center;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#stage[hidden] { display: none; }
+#screen { image-rendering: pixelated; image-rendering: crisp-edges; display: block; cursor: none; outline: none; touch-action: none; }
+#hud { position: absolute; top: .4rem; right: .4rem; display: flex; gap: .3rem; opacity: .35; transition: opacity .2s; }
+#hud:hover, #hud:focus-within { opacity: 1; }
+#hud button { padding: .2rem .55rem; background: rgba(20, 24, 32, .8); }
+
+/* Touch controls */
+#touch { position: absolute; inset: 0; pointer-events: none; }
+#touch[hidden] { display: none; }
+#touch .stick, #touch .tbutton { pointer-events: auto; position: absolute; touch-action: none; }
+#touch .stick { left: 4vmin; bottom: 6vmin; width: 30vmin; height: 30vmin; border-radius: 50%; background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .3); }
+#touch .knob { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+#touch .tbutton { width: 15vmin; height: 15vmin; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .8); font-weight: 700; font-size: 3vmin; }
+#touch .tbutton.held, #touch .stick.held { background: rgba(240, 180, 41, .35); }
+#touch .jump { right: 5vmin; bottom: 18vmin; }
+#touch .fire { right: 22vmin; bottom: 6vmin; }
+#touch .pause { right: 5vmin; top: 10vmin; width: 10vmin; height: 10vmin; }
+#touch[data-mode=play] .pad { display: none; }
+#touch[data-mode=editor] .stick, #touch[data-mode=editor] .jump, #touch[data-mode=editor] .fire, #touch[data-mode=editor] .pause { display: none; }
+#touch .pad { width: 11vmin; height: 11vmin; }
+#touch .pad0 { right: 25vmin; bottom: 12vmin; }
+#touch .pad1 { right: 14vmin; bottom: 23vmin; }
+#touch .pad2 { right: 3vmin; bottom: 12vmin; }
+#touch .pad3 { right: 14vmin; bottom: 1vmin; }
+
+/* The Free Direct server dialog */
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: .6rem; max-width: 30rem; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog form { display: grid; gap: .5rem; }
+dialog input { width: 100%; }
+#server-error { color: #ff8a80; min-height: 1.2em; margin: 0; }
+#room-id { font-family: ui-monospace, monospace; letter-spacing: .05em; }
+
+/* Multiplayer connection notices (main.js netNotice) */
+#net-status {
+  position: absolute; top: .5rem; left: 50%; transform: translateX(-50%); max-width: min(42rem, 92vw);
+  background: rgba(20, 20, 28, .88); color: #fff; border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: .5rem; padding: .45rem .8rem; font-size: .9rem; line-height: 1.35; z-index: 5;
+  pointer-events: none;
+}
+#net-status.lost { border-color: #ff8a80; }

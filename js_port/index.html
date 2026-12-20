@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Speedy Blupi · JavaScript</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu">
+  <header>
+    <h1>Speedy Blupi &amp; Speedy Eggbert</h1>
+    <p class="sub">A JavaScript port that plays your own copy of the games in the browser.</p>
+  </header>
+
+  <section aria-labelledby="h-games">
+    <h2 id="h-games">Your games</h2>
+    <div id="games" role="list"></div>
+  </section>
+
+  <section aria-labelledby="h-import">
+    <h2 id="h-import">Add a game</h2>
+    <p>Choose the folder where the game is installed, or the game's CD. The page copies the game's
+      DATA, IMAGE, SOUND and MUSIC folders into this browser and identifies the edition from the files
+      (an executable is only hashed, never run). Nothing leaves your computer.</p>
+    <div class="row">
+      <label class="button primary" for="pick-input">Choose the game folder…</label>
+      <input id="pick-input" type="file" webkitdirectory directory multiple hidden>
+      <button id="pick-dir" hidden>Open a folder (File System Access)…</button>
+    </div>
+    <div id="drop" tabindex="0">…or drop the game folder here</div>
+    <div id="chooser" hidden>
+      <label for="choose-target">This game is:</label>
+      <select id="choose-target"></select>
+      <button id="choose-ok" class="primary">Use it</button>
+      <button id="choose-cancel">Cancel</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="h-settings">
+    <h2 id="h-settings">Settings</h2>
+    <div class="grid">
+      <label for="set-language">Language</label>
+      <select id="set-language">
+        <option value="">As installed</option>
+        <option value="en">English</option><option value="us">English (US Blupi)</option>
+        <option value="de">Deutsch</option><option value="fr">Français</option>
+        <option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option>
+      </select>
+
+      <label for="set-color">Colours</label>
+      <select id="set-color">
+        <option value="0">As the game's settings say</option>
+        <option value="8">256 colours</option>
+        <option value="16">High colour</option>
+      </select>
+
+      <label for="set-view">View</label>
+      <select id="set-view">
+        <option value="standard">4:3 (640×480, as the original)</option>
+        <option value="auto">Wide, following the window (4:3 to 21:9)</option>
+        <option value="ratio">Wide, fixed aspect ratio</option>
+      </select>
+
+      <label for="set-ratio" id="ratio-label">Aspect ratio</label>
+      <div id="ratio-row"><input id="set-ratio" value="16:9" size="6" pattern="\d+:\d+"></div>
+
+      <label for="set-scaling">Scaling</label>
+      <select id="set-scaling">
+        <option value="fit">Fit the window</option>
+        <option value="integer">Whole multiples only (sharpest)</option>
+      </select>
+
+      <label for="set-volume">Volume</label>
+      <input id="set-volume" type="range" min="0" max="100" value="100">
+
+      <label for="set-music">Music</label>
+      <div><input id="set-music" type="checkbox" checked> <span id="sf2-state">GeneralUser GS (served with the page)</span></div>
+
+      <label for="sf2-input">SoundFont</label>
+      <div class="row">
+        <label class="button" for="sf2-input">Use my own .sf2…</label>
+        <input id="sf2-input" type="file" accept=".sf2" hidden>
+        <button id="sf2-clear">Use the default</button>
+      </div>
+
+      <label for="set-server">Free Direct server</label>
+      <input id="set-server" placeholder="fds.openeggbert.com" autocomplete="off">
+    </div>
+  </section>
+
+  <details>
+    <summary>Log</summary>
+    <pre id="log"></pre>
+  </details>
+  <footer>
+    <p>Keyboard: arrows, Ctrl (jump), Space, Escape; F11 or the ⛶ button toggles full screen. A gamepad
+      works as the game's joystick (Start = Escape). On a touch screen, on-screen controls appear in play.</p>
+  </footer>
+</main>
+
+<dialog id="server-dialog" aria-labelledby="server-title">
+  <form method="dialog" id="server-form">
+    <h2 id="server-title">Internet through a Free Direct server</h2>
+    <p class="hint">Every player connects to the same server and the same room. Leave the room empty to
+      create one, then give its ID (or the link) to the others.</p>
+    <label for="server-address">Server</label>
+    <input id="server-address" autocomplete="off" spellcheck="false" placeholder="fds.openeggbert.com">
+    <label for="server-room">Room</label>
+    <div class="row">
+      <input id="server-room" autocomplete="off" spellcheck="false" placeholder="empty: a new room" size="26">
+      <button type="button" id="server-paste">Paste</button>
+    </div>
+    <p id="server-error" role="alert"></p>
+    <div id="server-created" hidden>
+      <p>Your room: <button type="button" id="room-id" title="Copy the room ID"></button></p>
+      <p><a id="room-link" href="#">Link for the other players</a> <button type="button" id="room-share">Share…</button></p>
+    </div>
+    <div class="row">
+      <button type="submit" id="server-ok" class="primary">Connect</button>
+      <button type="button" id="server-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="stage" hidden>
+  <canvas id="screen" tabindex="0" aria-label="Game screen"></canvas>
+  <div id="touch" hidden></div>
+  <div id="net-status" role="status" aria-live="polite" hidden></div>
+  <div id="hud">
+    <button id="btn-fullscreen" title="Full screen" aria-label="Full screen">⛶</button>
+    <button id="btn-menu" title="Quit to the page" aria-label="Quit to the page">✕</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
