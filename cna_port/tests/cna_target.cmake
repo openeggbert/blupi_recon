@@ -1,0 +1,33 @@
+# One targets.json target (tests/CMakeLists.txt, cna_target): the program recognises its data -- the edition
+# from the title image, the language from the installed executable (read, never run) -- shows the title
+# screen and then plays the attract-mode demo. Inputs: EXE, DATA, EDITION, CODE, WORK.
+file(REMOVE_RECURSE ${WORK})
+file(MAKE_DIRECTORY ${WORK}/user)
+execute_process(COMMAND ${EXE} --headless --verbose --data ${DATA} --user ${WORK}/user --frames 1500
+                        --trace ${WORK}/trace.txt
+                RESULT_VARIABLE result OUTPUT_VARIABLE out ERROR_VARIABLE out TIMEOUT 300)
+file(WRITE ${WORK}/output.txt "${out}")
+if(NOT result EQUAL 0)
+    message(FATAL_ERROR "exit ${result}:\n${out}")
+endif()
+if(NOT out MATCHES "language: edition ${EDITION},")
+    message(FATAL_ERROR "edition ${EDITION} not recognised:\n${out}")
+endif()
+if(NOT out MATCHES "language: [^\n]*\\(${CODE}, ")
+    message(FATAL_ERROR "language pack ${CODE} not chosen:\n${out}")
+endif()
+file(STRINGS ${WORK}/trace.txt lines)
+set(title FALSE)
+set(play FALSE)
+foreach(line IN LISTS lines)
+    if(line MATCHES "^[0-9]+ 1524 ")
+        set(title TRUE)
+    elseif(line MATCHES "^[0-9]+ 1525 " AND title)
+        set(play TRUE)
+    endif()
+endforeach()
+if(NOT title OR NOT play)
+    message(FATAL_ERROR "title ${title}, attract-mode play ${play} (trace ${WORK}/trace.txt)")
+endif()
+string(REGEX MATCH "language: [^\n]*" chosen "${out}")
+message(STATUS "edition ${EDITION}, ${chosen}; title screen, then the attract-mode demo in play")

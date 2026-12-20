@@ -1,0 +1,158 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The CNA port's Android app (cna_port/android/README.md). Derived from port/android/app/build.gradle:
+// the same importer and activities, the CNA port's CMake project (cna_port/CMakeLists.txt) and CNA's own
+// SDL3 (built by CNA as libSDL3.so; its Java glue org.libsdl.app comes from CNA's vendored SDL).
+//
+// Paths (gradle.properties or -P...):
+//   blupi.cna.dir      the CNA checkout (read-only), default ../../../../libcna/cna from cna_port/android
+//   blupi.mbedtls.dir  Mbed TLS 3.6.7 for wss://, default ~/deps/mbedtls-3.6.7
+//   blupi.abis         the ABIs, default arm64-v8a,x86_64 (an emulator needs x86_64 only)
+def cnaDir = file(project.findProperty('blupi.cna.dir') ?: "${rootDir}/../../../../libcna/cna")
+if (!file("${cnaDir}/CMakeLists.txt").exists()) {
+    throw new GradleException("CNA checkout not found at ${cnaDir} (see cna_port/android/README.md)")
+}
+def sdlJava = file("${cnaDir}/third_party/SDL/android-project/app/src/main/java")
+if (!sdlJava.exists()) {
+    throw new GradleException("CNA's SDL submodule is missing (${sdlJava})")
+}
+def mbedtlsDir = file(project.findProperty('blupi.mbedtls.dir') ?: "${System.getProperty('user.home')}/deps/mbedtls-3.6.7")
+def abis = (project.findProperty('blupi.abis') ?: 'arm64-v8a,x86_64').split(',')
+
+// The CNA port's version (cna_port/VERSION.txt): 1.2.3 is versionName "1.2.3" and versionCode 10203.
+def portVersion = file('../../VERSION.txt').text.trim()
+def portVersionCode = portVersion.tokenize('-')[0].tokenize('.').collect { it as int }.inject(0) { code, part -> code * 100 + part }
+
+// Release signing: a keystore outside the repository, described by a properties file (storeFile,
+// storePassword, keyAlias, keyPassword), -Pblupi.signing=<file>. Without it the release APK is unsigned.
+def signingFile = file(project.findProperty('blupi.signing') ?: "${System.getProperty('user.home')}/.android/speedy-blupi-cna-release.properties")
+
+android {
+    namespace 'com.openeggbert.speedyblupi.cna'
+    compileSdk 35
+    ndkVersion '29.0.14206865'   // CNA: NDK 29 or 30 (CNA README, Platforms)
+
+    defaultConfig {
+        applicationId 'com.openeggbert.speedyblupi.cna'
+        minSdk 24                // CNA's minimum
+        targetSdk 35
+        versionCode portVersionCode
+        versionName portVersion
+        externalNativeBuild {
+            cmake {
+                // At most 4 compiles and 2 links at a time (the repository's host-safety limit; Gradle
+                // runs one ABI at a time, gradle.properties). The shared compiler cache of the machine.
+                arguments '-DANDROID_STL=c++_static',
+                          "-DBLUPI_CNA_ROOT=${cnaDir}",
+                          "-DBLUPI_MBEDTLS_SOURCE_DIR=${mbedtlsDir}",
+                          '-DCMAKE_C_COMPILER_LAUNCHER=ccache',
+                          '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache',
+                          '-DCMAKE_JOB_POOLS=compile=4;link=2',
+                          '-DCMAKE_JOB_POOL_COMPILE=compile',
+                          '-DCMAKE_JOB_POOL_LINK=link'
+                abiFilters(*abis)
+                // Only the five game libraries (CNA's tools and examples are not part of the app).
+                targets 'blupi-cna', 'blupi2-cna', 'eggbert-demo-cna', 'eggbert-value-cna', 'blupi-demo-cna'
+            }
+        }
+    }
+
+    // The same CMake project as the desktop builds.
+    externalNativeBuild {
+        cmake {
+            path '../../CMakeLists.txt'
+            version '4.1.2'
+            buildStagingDirectory "${rootDir}/../../build/cna-android/cxx"
+        }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs += [sdlJava]
+            assets.srcDirs += ["${layout.buildDirectory.get()}/generated/blupiAssets"]
+            res.srcDirs += ["${layout.buildDirectory.get()}/generated/blupiRes"]
+        }
+    }
+
+    signingConfigs {
+        if (signingFile.exists()) {
+            release {
+                def p = new Properties()
+                signingFile.withInputStream { p.load(it) }
+                storeFile file(p.getProperty('storeFile'))
+                storePassword p.getProperty('storePassword')
+                keyAlias p.getProperty('keyAlias')
+                keyPassword p.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        // Optimised native code in every build (the software composition of each presented frame).
+        debug {
+            externalNativeBuild { cmake { arguments '-DCMAKE_BUILD_TYPE=RelWithDebInfo' } }
+        }
+        release {
+            minifyEnabled false
+            externalNativeBuild { cmake { arguments '-DCMAKE_BUILD_TYPE=RelWithDebInfo' } }
+            if (signingFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    packaging {
+        jniLibs { keepDebugSymbols += [] }   // stripped libraries in the APK
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// The music SoundFont (GeneralUser GS, the SDL3 port's submodule) as the APK asset "soundfont.sf2". The
+// game data is not packaged: each player imports their own copy (SetupActivity).
+tasks.register('copySoundFont', Copy) {
+    from('../../../port/third_party/generaluser-gs/GeneralUser-GS.sf2')
+    rename { 'soundfont.sf2' }
+    into "${layout.buildDirectory.get()}/generated/blupiAssets"
+}
+preBuild.dependsOn copySoundFont
+
+// The licences (GPLv3 of the reconstructed source; the third-party notices, cna_port/release).
+tasks.register('copyNotices', Copy) {
+    from('../../../port/release/COPYING.txt')
+    from('../../release/THIRD_PARTY.txt')
+    from("${cnaDir}/LICENSE") { rename { 'LICENSE-CNA.txt' } }
+    from("${cnaDir}/third_party/SDL/LICENSE.txt") { rename { 'LICENSE-SDL3.txt' } }
+    from("${mbedtlsDir}/LICENSE") { rename { 'LICENSE-MbedTLS.txt' } }
+    from('../../../port/third_party/generaluser-gs/documentation/LICENSE.txt') { rename { 'LICENSE-GeneralUser-GS.txt' } }
+    into "${layout.buildDirectory.get()}/generated/blupiAssets/licenses"
+}
+preBuild.dependsOn copyNotices
+
+// The launcher icon, from the SDL3 port's icon (port/res/icon.png) in whole pixels.
+tasks.register('launcherIcon') {
+    def png = file('../../../port/res/icon.png')
+    def out = file("${layout.buildDirectory.get()}/generated/blupiRes")
+    inputs.file png
+    outputs.dir out
+    doLast {
+        def icon = javax.imageio.ImageIO.read(png)
+        def draw = { int canvas, int scale, String path ->
+            def image = new java.awt.image.BufferedImage(canvas, canvas, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            int x0 = (canvas - icon.width * scale).intdiv(2), y0 = (canvas - icon.height * scale).intdiv(2)
+            for (int y = 0; y < icon.height * scale; y++) {
+                for (int x = 0; x < icon.width * scale; x++) {
+                    image.setRGB(x0 + x, y0 + y, icon.getRGB(x.intdiv(scale), y.intdiv(scale)))
+                }
+            }
+            def file = new File(out, path)
+            file.parentFile.mkdirs()
+            javax.imageio.ImageIO.write(image, 'png', file)
+        }
+        draw(192, 3, 'mipmap-xxxhdpi/ic_launcher.png')
+        draw(432, 4, 'mipmap-xxxhdpi/ic_launcher_foreground.png')
+    }
+}
+preBuild.dependsOn launcherIcon
