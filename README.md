@@ -19,6 +19,13 @@ code. The same sources also drive a native SDL3 port for Windows, Linux and Andr
   compiled to WebAssembly from their historical sources, with bundled game data and browser saves.
   Build with `bash freeapi/tools/build_web.sh` in an activated Emscripten environment.
 
+- **CNA port.** [cna_port/README.md](cna_port/README.md): the historical sources and the SDL3 port's
+  code, unchanged, on [CNA](https://github.com/libcna/cna) (C++, the XNA 4.0 programming model).
+- **Modern CNA port.** [cna_modern_port/README.md](cna_modern_port/README.md): both games written anew
+  in C++23 on CNA. Its tests play it side by side with the historical source, tick by tick.
+- **JavaScript port.** [js_port/README.md](js_port/README.md): both games written by hand in
+  JavaScript for the browser, without WebAssembly.
+
 | Read | For |
 |---|---|
 | [docs/STATUS.md](docs/STATUS.md) | Current status of every executable and of the port: STRICT, EQUIVALENT, whole image, ordinary build, port fidelity |
@@ -52,6 +59,9 @@ code. The same sources also drive a native SDL3 port for Windows, Linux and Andr
 | `msvc5kb/`, `steering/` | MSVC 5 code-generation knowledge base; a steering demonstration (never canonical source) |
 | `port/` | The SDL3 port: `common/`, `games/sb1/`, `games/sb2/`, its own build, docs and provenance map |
 | `freeapi/` | Separate native/web builds on the sibling `free-api` and `free-direct` compatibility libraries |
+| `cna_port/`, `cna_bugs.md` | The CNA port, and the CNA defects it ran into |
+| `cna_modern_port/` | The modern CNA port: its own source, data files, tests and docs |
+| `js_port/` | The JavaScript port |
 
 **Not in the repository:**
 

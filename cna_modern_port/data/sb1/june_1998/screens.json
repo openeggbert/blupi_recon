@@ -1,0 +1,85 @@
+{
+	"comment": "The demo of June 1998 had a switch for films, and an advertisement where a game was won.",
+	"screens": [
+		{"name": "goodbye", "labels": [
+			{"text": 199, "centre": [320, 20]},
+			{"text": 200, "centre": [320, 40]},
+			{"text": 201, "centre": [320, 430]},
+			{"text": 202, "centre": [320, 450]}
+		]},
+		{"name": "settings", "places": {"films": [160, 342]}, "labels": [
+			{"text": 160, "centre": [320, 36], "style": "gold"},
+			{"text": 162, "at": [70, 80]},
+			{"text": 163, "at": [70, 190]},
+			{"text": 164, "at": [70, 300]},
+			{"text": 165, "at": [370, 80]},
+			{"text": 156, "at": [420, 122]}
+		], "buttons": [
+			{"do": "sound_quieter", "at": [70, 110], "sprite": 56, "tip": 130},
+			{"do": "sound_louder", "at": [110, 110], "sprite": 57, "tip": 131},
+			{"do": "music_quieter", "at": [70, 220], "sprite": 56, "tip": 132},
+			{"do": "music_louder", "at": [110, 220], "sprite": 57, "tip": 133},
+			{"do": "films_off", "at": [70, 330], "sprite": 56, "tip": 154, "locked": true},
+			{"do": "films_on", "at": [110, 330], "sprite": 57, "tip": 155, "locked": true},
+			{"do": "choose", "index": 0, "at": [370, 110], "tip": 156},
+			{"do": "choose", "index": 1, "at": [370, 150], "tip": 157},
+			{"do": "choose", "index": 2, "at": [370, 190], "tip": 157},
+			{"do": "choose", "index": 3, "at": [370, 230], "tip": 157},
+			{"do": "choose", "index": 4, "at": [370, 270], "tip": 157},
+			{"do": "choose", "index": 5, "at": [370, 310], "tip": 157},
+			{"open": "players", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "settings_in_play", "places": {"films": [160, 342]}, "labels": [
+			{"text": 160, "centre": [320, 36], "style": "gold"},
+			{"text": 162, "at": [70, 80]},
+			{"text": 163, "at": [70, 190]},
+			{"text": 164, "at": [70, 300]},
+			{"text": 165, "at": [370, 80]},
+			{"text": 156, "at": [420, 122]}
+		], "buttons": [
+			{"do": "sound_quieter", "at": [70, 110], "sprite": 56, "tip": 130},
+			{"do": "sound_louder", "at": [110, 110], "sprite": 57, "tip": 131},
+			{"do": "music_quieter", "at": [70, 220], "sprite": 56, "tip": 132},
+			{"do": "music_louder", "at": [110, 220], "sprite": 57, "tip": 133},
+			{"do": "films_off", "at": [70, 330], "sprite": 56, "tip": 154, "locked": true},
+			{"do": "films_on", "at": [110, 330], "sprite": 57, "tip": 155, "locked": true},
+			{"do": "choose", "index": 0, "at": [370, 110], "tip": 156},
+			{"do": "choose", "index": 1, "at": [370, 150], "tip": 157},
+			{"do": "choose", "index": 2, "at": [370, 190], "tip": 157},
+			{"do": "choose", "index": 3, "at": [370, 230], "tip": 157},
+			{"do": "choose", "index": 4, "at": [370, 270], "tip": 157},
+			{"do": "choose", "index": 5, "at": [370, 310], "tip": 157},
+			{"open": "play", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "won", "labels": [
+			{"text": 199, "centre": [320, 10], "style": "gold"},
+			{"text": 290, "at": [350, 40]},
+			{"text": 291, "at": [350, 58]},
+			{"text": 292, "at": [350, 72]},
+			{"text": 293, "at": [350, 86]},
+			{"text": 294, "at": [350, 100]},
+			{"text": 295, "at": [350, 114]},
+			{"text": 296, "at": [350, 138], "style": "gold"}
+		]},
+		{"name": "won_custom", "labels": [
+			{"text": 199, "centre": [320, 10], "style": "gold"},
+			{"text": 290, "at": [350, 40]},
+			{"text": 291, "at": [350, 58]},
+			{"text": 292, "at": [350, 72]},
+			{"text": 293, "at": [350, 86]},
+			{"text": 294, "at": [350, 100]},
+			{"text": 295, "at": [350, 114]},
+			{"text": 296, "at": [350, 138], "style": "gold"}
+		]},
+		{"name": "won_network", "labels": [
+			{"text": 199, "centre": [320, 10], "style": "gold"},
+			{"text": 290, "at": [350, 40]},
+			{"text": 291, "at": [350, 58]},
+			{"text": 292, "at": [350, 72]},
+			{"text": 293, "at": [350, 86]},
+			{"text": 294, "at": [350, 100]},
+			{"text": 295, "at": [350, 114]},
+			{"text": 296, "at": [350, 138], "style": "gold"}
+		]}
+	]
+}

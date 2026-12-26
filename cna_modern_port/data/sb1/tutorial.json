@@ -1,0 +1,15 @@
+[
+	{"columns": [0, 2], "rows": [0, 7], "text": 400},
+	{"columns": [3, 3], "rows": [0, 7], "treasures": 0, "text": 401},
+	{"columns": [3, 4], "rows": [0, 7], "text": 402},
+	{"columns": [6, 8], "rows": [0, 7], "text": 403},
+	{"columns": [12, 12], "rows": [0, 7], "treasures": 1, "text": 404},
+	{"columns": [12, 13], "rows": [0, 7], "text": 405},
+	{"columns": [14, 15], "rows": [0, 7], "text": 406},
+	{"columns": [16, 17], "rows": [0, 1], "text": 407},
+	{"columns": [22, 23], "rows": [0, 7], "text": 408},
+	{"columns": [29, 30], "rows": [0, 7], "text": 409},
+	{"columns": [41, 44], "rows": [0, 7], "text": 410},
+	{"columns": [54, 63], "rows": [0, 7], "text": 411},
+	{"columns": [69, 70], "rows": [0, 7], "text": 412}
+]

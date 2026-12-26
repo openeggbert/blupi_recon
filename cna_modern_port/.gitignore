@@ -1,0 +1,11 @@
+/build*/
+/.vscode/
+/.idea/
+*.swp
+# Game data is copyrighted by Epsitec and never belongs in this repository.
+*.blp
+*.BLP
+*.wav
+*.WAV
+*.mid
+*.MID

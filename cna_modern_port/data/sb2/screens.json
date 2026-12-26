@@ -1,0 +1,350 @@
+{
+	"comment": "The menus. Sprites are those of the button picture, tips are texts.",
+	"screens": [
+		{"name": "intro_1", "picture": "intro1", "buttons": []},
+		{"name": "intro_2", "picture": "intro2", "buttons": []},
+		{"name": "title", "picture": "init", "enter": {"open": "players"}, "buttons": [
+			{"open": "players", "at": [86, 410], "sprite": 54, "tip": 109},
+			{"do": "demo", "at": [128, 410], "sprite": 90, "tip": 212},
+			{"open": "goodbye", "at": [540, 410], "sprite": 12, "tip": 106}
+		]},
+		{"name": "players", "picture": "gamer", "escape": {"open": "title"}, "labels": [
+			{"text": 148, "centre": [320, 26], "style": "gold"}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [60, 58], "tip": 117},
+			{"do": "choose", "index": 1, "at": [60, 98], "tip": 117},
+			{"do": "choose", "index": 2, "at": [60, 138], "tip": 117},
+			{"do": "choose", "index": 3, "at": [60, 178], "tip": 117},
+			{"do": "choose", "index": 4, "at": [60, 218], "tip": 117},
+			{"do": "choose", "index": 5, "at": [60, 258], "tip": 117},
+			{"do": "choose", "index": 6, "at": [60, 298], "tip": 117},
+			{"do": "choose", "index": 7, "at": [60, 338], "tip": 117},
+			{"open": "player_name", "at": [546, 178], "sprite": 52, "tip": 118},
+			{"open": "clear_player", "at": [546, 220], "sprite": 42, "tip": 127},
+			{"do": "play_story", "at": [65, 414], "sprite": 54, "tip": 195},
+			{"open": "connections", "at": [107, 414], "sprite": 89, "tip": 196},
+			{"do": "custom_missions", "at": [149, 414], "sprite": 55, "tip": 188},
+			{"open": "load_game", "at": [191, 414], "sprite": 58, "tip": 264},
+			{"open": "settings", "at": [330, 414], "sprite": 53, "tip": 128},
+			{"open": "title", "at": [540, 414], "sprite": 46, "tip": 111}
+		]},
+		{"name": "player_name", "picture": "name", "escape": {"open": "players"}, "enter": {"do": "confirm"}, "labels": [
+			{"text": 148, "centre": [320, 102], "style": "gold"},
+			{"text": 172, "centre": [320, 190]}
+		], "buttons": [
+			{"do": "confirm", "at": [222, 326], "sprite": 24, "tip": 174},
+			{"open": "players", "at": [378, 326], "sprite": 42, "tip": 175}
+		]},
+		{"name": "clear_player", "picture": "clear", "escape": {"open": "players"}, "labels": [
+			{"text": 148, "centre": [320, 102], "style": "gold"},
+			{"text": 145, "centre": [320, 210]}
+		], "buttons": [
+			{"do": "confirm", "at": [222, 326], "sprite": 24, "tip": 176},
+			{"open": "players", "at": [378, 326], "sprite": 42, "tip": 177}
+		]},
+		{"name": "connections", "picture": "service", "escape": {"do": "cancel"}, "enter": {"do": "confirm"}, "labels": [
+			{"text": 239, "centre": [320, 31], "style": "gold"},
+			{"text": 240, "at": [140, 79]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [140, 110], "sprite": 57},
+			{"do": "choose", "index": 1, "at": [140, 150], "sprite": 57},
+			{"do": "choose", "index": 2, "at": [140, 190], "sprite": 57},
+			{"do": "choose", "index": 3, "at": [140, 230], "sprite": 57},
+			{"do": "choose", "index": 4, "at": [140, 270], "sprite": 57},
+			{"do": "choose", "index": 5, "at": [140, 310], "sprite": 57},
+			{"do": "page_up", "at": [466, 110], "sprite": 78, "tip": 242},
+			{"do": "page_down", "at": [466, 310], "sprite": 79, "tip": 241},
+			{"do": "confirm", "at": [222, 389], "sprite": 24, "tip": 174},
+			{"do": "cancel", "at": [380, 389], "sprite": 42, "tip": 175}
+		]},
+		{"name": "sessions", "picture": "session", "escape": {"do": "cancel"}, "labels": [
+			{"text": 243, "centre": [320, 31], "style": "gold"},
+			{"text": 244, "at": [120, 79]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [120, 110], "sprite": 57},
+			{"do": "choose", "index": 1, "at": [120, 150], "sprite": 57},
+			{"do": "choose", "index": 2, "at": [120, 190], "sprite": 57},
+			{"do": "choose", "index": 3, "at": [120, 230], "sprite": 57},
+			{"do": "choose", "index": 4, "at": [120, 270], "sprite": 57},
+			{"do": "choose", "index": 5, "at": [120, 310], "sprite": 57},
+			{"do": "page_up", "at": [490, 110], "sprite": 78, "tip": 246},
+			{"do": "page_down", "at": [490, 310], "sprite": 79, "tip": 245},
+			{"do": "confirm", "at": [120, 389], "sprite": 51, "tip": 247},
+			{"do": "new_session", "at": [162, 389], "sprite": 49, "tip": 248},
+			{"do": "refresh", "at": [260, 389], "sprite": 78, "tip": 249},
+			{"do": "cancel", "at": [485, 389], "sprite": 42, "tip": 175}
+		]},
+		{"name": "new_session", "picture": "create", "escape": {"do": "cancel"}, "enter": {"do": "confirm"}, "labels": [
+			{"text": 250, "centre": [320, 103], "style": "gold"},
+			{"text": 251, "centre": [320, 190]}
+		], "buttons": [
+			{"do": "confirm", "at": [222, 326], "sprite": 24, "tip": 174},
+			{"do": "cancel", "at": [378, 326], "sprite": 42, "tip": 175}
+		]},
+		{"name": "lobby", "picture": "multi", "escape": {"do": "cancel"}, "enter": {"do": "send"}, "places": {"map": [377, 75], "words": [221, 418]}, "labels": [
+			{"text": 253, "centre": [320, 32], "style": "gold"},
+			{"text": 254, "at": [130, 82]},
+			{"text": 286, "at": [288, 82]},
+			{"text": 256, "at": [80, 301]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [80, 98], "tip": 207},
+			{"do": "choose", "index": 1, "at": [80, 140], "tip": 207},
+			{"do": "choose", "index": 2, "at": [80, 182], "tip": 207},
+			{"do": "choose", "index": 3, "at": [80, 224], "tip": 207},
+			{"do": "ready", "index": 0, "at": [288, 98], "sprite": 42, "tip": 208},
+			{"do": "ready", "index": 1, "at": [288, 140], "sprite": 42, "tip": 208},
+			{"do": "ready", "index": 2, "at": [288, 182], "sprite": 42, "tip": 208},
+			{"do": "ready", "index": 3, "at": [288, 224], "sprite": 42, "tip": 208},
+			{"do": "send", "at": [404, 388], "sprite": 100, "tip": 262},
+			{"do": "previous", "at": [438, 249], "sprite": 56, "tip": 107},
+			{"do": "next", "at": [480, 249], "sprite": 57, "tip": 108},
+			{"do": "start", "at": [508, 389], "sprite": 54, "tip": 252},
+			{"do": "cancel", "at": [508, 330], "sprite": 42, "tip": 175}
+		]},
+		{"name": "mission_info", "picture": "info", "escape": {"open": "players"}, "enter": {"open": "play"}, "places": {"title": [250, 269]}, "labels": [
+			{"text": 147, "centre": [320, 37]}
+		], "buttons": [
+			{"open": "export_mission", "at": [188, 306], "sprite": 59, "tip": 113},
+			{"open": "import_mission", "at": [232, 306], "sprite": 58, "tip": 112},
+			{"open": "clear_mission", "at": [276, 306], "sprite": 42, "tip": 183},
+			{"do": "previous", "at": [188, 398], "sprite": 56, "tip": 107},
+			{"open": "play_movie", "at": [232, 398], "sprite": 54, "tip": 109},
+			{"do": "next", "at": [276, 398], "sprite": 57, "tip": 108},
+			{"open": "build", "at": [422, 98], "sprite": 55, "tip": 110},
+			{"open": "background", "at": [422, 195], "sprite": 28, "tip": 144},
+			{"open": "mission_name", "at": [422, 239], "sprite": 52, "tip": 185},
+			{"open": "music", "at": [422, 283], "sprite": 50, "tip": 129},
+			{"open": "players", "at": [422, 398], "sprite": 46, "tip": 111}
+		]},
+		{"name": "play", "escape": {"do": "cancel"}, "buttons": []},
+		{"name": "play_test", "escape": {"open": "build"}, "enter": {"open": "build"}, "buttons": []},
+		{"name": "stop", "picture": "stop", "escape": {"open": "play"}, "enter": {"open": "play"}, "labels": [
+			{"text": 197, "centre": [319, 103], "style": "gold"}
+		], "buttons": [
+			{"open": "save_game", "at": [187, 178], "sprite": 59, "tip": 263},
+			{"open": "load_game_in_play", "at": [187, 296], "sprite": 58, "tip": 264},
+			{"open": "settings_in_play", "at": [350, 156], "sprite": 53, "tip": 128},
+			{"open": "help", "at": [391, 156], "sprite": 92, "tip": 267},
+			{"do": "leave_mission", "at": [413, 262], "sprite": 84, "tip": 266},
+			{"open": "play", "at": [413, 323], "sprite": 83, "tip": 265}
+		]},
+		{"name": "help", "picture": "help", "escape": {"open": "play"}, "enter": {"open": "play"}, "labels": [
+			{"text": 268, "centre": [320, 65], "style": "gold"}
+		], "buttons": [
+			{"open": "play", "at": [442, 358], "sprite": 24, "tip": 174}
+		]},
+		{"name": "load_game", "picture": "gread", "escape": {"open": "players"}, "enter": {"do": "confirm"}, "places": {"map": [19, 149]}, "labels": [
+			{"text": 269, "centre": [415, 31], "style": "gold"},
+			{"text": 271, "at": [280, 78]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [280, 110]},
+			{"do": "choose", "index": 1, "at": [280, 150]},
+			{"do": "choose", "index": 2, "at": [280, 190]},
+			{"do": "choose", "index": 3, "at": [280, 230]},
+			{"do": "choose", "index": 4, "at": [280, 270]},
+			{"do": "choose", "index": 5, "at": [280, 310]},
+			{"do": "confirm", "at": [330, 387], "sprite": 24, "tip": 174},
+			{"open": "players", "at": [458, 387], "sprite": 42, "tip": 175}
+		]},
+		{"name": "load_game_in_play", "picture": "gread", "escape": {"open": "stop"}, "enter": {"do": "confirm"}, "places": {"map": [19, 149]}, "labels": [
+			{"text": 269, "centre": [415, 31], "style": "gold"},
+			{"text": 271, "at": [280, 78]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [280, 110]},
+			{"do": "choose", "index": 1, "at": [280, 150]},
+			{"do": "choose", "index": 2, "at": [280, 190]},
+			{"do": "choose", "index": 3, "at": [280, 230]},
+			{"do": "choose", "index": 4, "at": [280, 270]},
+			{"do": "choose", "index": 5, "at": [280, 310]},
+			{"do": "confirm", "at": [330, 387], "sprite": 24, "tip": 174},
+			{"open": "stop", "at": [458, 387], "sprite": 42, "tip": 175}
+		]},
+		{"name": "save_game", "picture": "gwrite", "escape": {"open": "stop"}, "enter": {"do": "confirm"}, "places": {"map": [19, 149]}, "labels": [
+			{"text": 270, "centre": [415, 31], "style": "gold"},
+			{"text": 271, "at": [280, 78]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [280, 110]},
+			{"do": "choose", "index": 1, "at": [280, 150]},
+			{"do": "choose", "index": 2, "at": [280, 190]},
+			{"do": "choose", "index": 3, "at": [280, 230]},
+			{"do": "choose", "index": 4, "at": [280, 270]},
+			{"do": "choose", "index": 5, "at": [280, 310]},
+			{"do": "confirm", "at": [330, 387], "sprite": 24, "tip": 174},
+			{"open": "stop", "at": [458, 387], "sprite": 42, "tip": 175}
+		]},
+		{"name": "settings", "picture": "setup", "escape": {"open": "players"}, "enter": {"open": "players"}, "labels": [
+			{"text": 160, "centre": [320, 34], "style": "gold"},
+			{"text": 162, "at": [70, 80]},
+			{"text": 163, "at": [70, 190]},
+			{"text": 164, "at": [70, 300]},
+			{"text": 165, "at": [370, 80]},
+			{"text": 156, "at": [420, 122]}
+		], "buttons": [
+			{"do": "sound_quieter", "at": [70, 110], "sprite": 56, "tip": 130},
+			{"do": "sound_louder", "at": [110, 110], "sprite": 57, "tip": 131},
+			{"do": "music_quieter", "at": [70, 220], "sprite": 56, "tip": 132},
+			{"do": "music_louder", "at": [110, 220], "sprite": 57, "tip": 133},
+			{"do": "backgrounds_256", "at": [70, 330], "sprite": 139, "tip": 154},
+			{"do": "backgrounds_true", "at": [110, 330], "sprite": 140, "tip": 155},
+			{"do": "scenery_256", "at": [170, 330], "sprite": 141, "tip": 305},
+			{"do": "scenery_true", "at": [210, 330], "sprite": 142, "tip": 306},
+			{"do": "choose", "index": 0, "at": [370, 110], "tip": 156},
+			{"do": "choose", "index": 1, "at": [370, 150], "tip": 157},
+			{"do": "choose", "index": 2, "at": [370, 190], "tip": 157},
+			{"do": "choose", "index": 3, "at": [370, 230], "tip": 157},
+			{"do": "choose", "index": 4, "at": [370, 270], "tip": 157},
+			{"do": "choose", "index": 5, "at": [370, 310], "tip": 157},
+			{"open": "players", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "settings_in_play", "picture": "setup", "escape": {"open": "play"}, "enter": {"open": "play"}, "labels": [
+			{"text": 160, "centre": [320, 34], "style": "gold"},
+			{"text": 162, "at": [70, 80]},
+			{"text": 163, "at": [70, 190]},
+			{"text": 164, "at": [70, 300]},
+			{"text": 165, "at": [370, 80]},
+			{"text": 156, "at": [420, 122]}
+		], "buttons": [
+			{"do": "sound_quieter", "at": [70, 110], "sprite": 56, "tip": 130},
+			{"do": "sound_louder", "at": [110, 110], "sprite": 57, "tip": 131},
+			{"do": "music_quieter", "at": [70, 220], "sprite": 56, "tip": 132},
+			{"do": "music_louder", "at": [110, 220], "sprite": 57, "tip": 133},
+			{"do": "backgrounds_256", "at": [70, 330], "sprite": 139, "tip": 154},
+			{"do": "backgrounds_true", "at": [110, 330], "sprite": 140, "tip": 155},
+			{"do": "scenery_256", "at": [170, 330], "sprite": 141, "tip": 305},
+			{"do": "scenery_true", "at": [210, 330], "sprite": 142, "tip": 306},
+			{"do": "choose", "index": 0, "at": [370, 110], "tip": 156},
+			{"do": "choose", "index": 1, "at": [370, 150], "tip": 157},
+			{"do": "choose", "index": 2, "at": [370, 190], "tip": 157},
+			{"do": "choose", "index": 3, "at": [370, 230], "tip": 157},
+			{"do": "choose", "index": 4, "at": [370, 270], "tip": 157},
+			{"do": "choose", "index": 5, "at": [370, 310], "tip": 157},
+			{"open": "play", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "lost", "picture": "lost", "escape": {"open": "mission_info"}, "enter": {"open": "mission_info"}, "buttons": [
+			{"open": "play", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "lost_custom", "picture": "lost", "escape": {"open": "mission_info"}, "enter": {"open": "mission_info"}, "buttons": [
+			{"open": "mission_info", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "lost_network", "picture": "lost", "escape": {"open": "players"}, "enter": {"open": "players"}, "buttons": [
+			{"open": "players", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "won", "picture": "win", "buttons": [
+			{"open": "players", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "won_custom", "picture": "win", "buttons": [
+			{"open": "mission_info", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "won_network", "picture": "win", "buttons": [
+			{"open": "players", "at": [541, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "build", "escape": {"open": "mission_info"}, "enter": {"open": "mission_info"}, "buttons": [
+			{"open": "play_test", "at": [544, 431], "sprite": 54, "tip": 124},
+			{"open": "mission_info", "at": [586, 431], "sprite": 46, "tip": 119}
+		]},
+		{"name": "music", "picture": "music", "escape": {"open": "mission_info"}, "labels": [
+			{"text": 149, "centre": [320, 84], "style": "gold"}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [200, 130], "sprite": 46, "tip": 134},
+			{"do": "choose", "index": 1, "at": [290, 130], "sprite": 50, "tip": 135},
+			{"do": "choose", "index": 2, "at": [290, 170], "sprite": 50, "tip": 136},
+			{"do": "choose", "index": 3, "at": [290, 210], "sprite": 50, "tip": 137},
+			{"do": "choose", "index": 4, "at": [290, 250], "sprite": 50, "tip": 138},
+			{"do": "choose", "index": 5, "at": [290, 290], "sprite": 50, "tip": 139},
+			{"do": "choose", "index": 6, "at": [350, 130], "sprite": 50, "tip": 140},
+			{"do": "choose", "index": 7, "at": [350, 170], "sprite": 50, "tip": 141},
+			{"do": "choose", "index": 8, "at": [350, 210], "sprite": 50, "tip": 142},
+			{"do": "choose", "index": 9, "at": [350, 250], "sprite": 50, "tip": 143},
+			{"do": "choose", "index": 10, "at": [350, 290], "sprite": 50, "tip": 171},
+			{"open": "mission_info", "at": [540, 410], "sprite": 24, "tip": 174}
+		]},
+		{"name": "background", "picture": "region", "escape": {"open": "mission_info"}, "labels": [
+			{"text": 178, "centre": [320, 26], "style": "gold"}
+		], "buttons": [
+			{"do": "choose", "index": 2, "at": [48, 58], "tip": 217},
+			{"do": "choose", "index": 27, "at": [48, 98], "tip": 300},
+			{"do": "choose", "index": 21, "at": [48, 138], "tip": 236},
+			{"do": "choose", "index": 18, "at": [48, 178], "tip": 233},
+			{"do": "choose", "index": 20, "at": [48, 218], "tip": 235},
+			{"do": "choose", "index": 19, "at": [48, 258], "tip": 234},
+			{"do": "choose", "index": 6, "at": [48, 298], "tip": 221},
+			{"do": "choose", "index": 9, "at": [48, 338], "tip": 224},
+			{"do": "choose", "index": 0, "at": [148, 58], "tip": 215},
+			{"do": "choose", "index": 14, "at": [148, 98], "tip": 229},
+			{"do": "choose", "index": 13, "at": [148, 138], "tip": 228},
+			{"do": "choose", "index": 10, "at": [148, 178], "tip": 225},
+			{"do": "choose", "index": 7, "at": [148, 218], "tip": 222},
+			{"do": "choose", "index": 22, "at": [148, 258], "tip": 237},
+			{"do": "choose", "index": 12, "at": [148, 298], "tip": 227},
+			{"do": "choose", "index": 5, "at": [148, 338], "tip": 220},
+			{"do": "choose", "index": 16, "at": [248, 58], "tip": 231},
+			{"do": "choose", "index": 17, "at": [248, 98], "tip": 232},
+			{"do": "choose", "index": 11, "at": [248, 138], "tip": 226},
+			{"do": "choose", "index": 26, "at": [248, 178], "tip": 299},
+			{"do": "choose", "index": 15, "at": [248, 218], "tip": 230},
+			{"do": "choose", "index": 1, "at": [248, 258], "tip": 216},
+			{"do": "choose", "index": 29, "at": [248, 298], "tip": 302},
+			{"do": "choose", "index": 28, "at": [248, 338], "tip": 301},
+			{"do": "choose", "index": 31, "at": [348, 58], "tip": 304},
+			{"do": "choose", "index": 4, "at": [348, 98], "tip": 219},
+			{"do": "choose", "index": 8, "at": [348, 138], "tip": 223},
+			{"do": "choose", "index": 30, "at": [348, 178], "tip": 303},
+			{"do": "choose", "index": 25, "at": [348, 218], "tip": 298},
+			{"do": "choose", "index": 23, "at": [348, 258], "tip": 238},
+			{"do": "choose", "index": 3, "at": [348, 298], "tip": 218},
+			{"do": "choose", "index": 24, "at": [348, 338], "tip": 297},
+			{"do": "size", "index": 0, "at": [521, 135], "sprite": 21, "tip": 121},
+			{"do": "size", "index": 1, "at": [521, 175], "sprite": 19, "tip": 122},
+			{"do": "size", "index": 2, "at": [521, 215], "sprite": 20, "tip": 123},
+			{"do": "size", "index": 3, "at": [521, 255], "sprite": 67, "tip": 126},
+			{"open": "mission_info", "at": [540, 411], "sprite": 24, "tip": 174}
+		]},
+		{"name": "mission_name", "picture": "name", "escape": {"open": "mission_info"}, "enter": {"do": "confirm"}, "labels": [
+			{"text": 147, "centre": [320, 103], "style": "gold"},
+			{"text": 186, "centre": [320, 190]}
+		], "buttons": [
+			{"do": "confirm", "at": [222, 326], "sprite": 24, "tip": 174},
+			{"open": "mission_info", "at": [378, 326], "sprite": 42, "tip": 175}
+		]},
+		{"name": "export_mission", "picture": "write", "escape": {"open": "mission_info"}, "labels": [
+			{"text": 161, "centre": [320, 32], "style": "gold"},
+			{"text": 194, "at": [190, 79]}
+		], "buttons": [
+			{"do": "page_up", "at": [420, 112], "sprite": 78, "tip": 193},
+			{"do": "page_down", "at": [420, 252], "sprite": 79, "tip": 192},
+			{"do": "confirm", "at": [222, 387], "sprite": 24, "tip": 174},
+			{"open": "mission_info", "at": [380, 387], "sprite": 42, "tip": 175}
+		]},
+		{"name": "import_mission", "picture": "read", "escape": {"open": "mission_info"}, "labels": [
+			{"text": 166, "centre": [320, 31], "style": "gold"},
+			{"text": 194, "at": [190, 79]}
+		], "buttons": [
+			{"do": "choose", "index": 0, "at": [190, 110], "sprite": 57},
+			{"do": "choose", "index": 1, "at": [190, 150], "sprite": 57},
+			{"do": "choose", "index": 2, "at": [190, 190], "sprite": 57},
+			{"do": "choose", "index": 3, "at": [190, 230], "sprite": 57},
+			{"do": "choose", "index": 4, "at": [190, 270], "sprite": 57},
+			{"do": "choose", "index": 5, "at": [190, 310], "sprite": 57},
+			{"do": "page_up", "at": [420, 110], "sprite": 78, "tip": 193},
+			{"do": "page_down", "at": [420, 310], "sprite": 79, "tip": 192},
+			{"do": "confirm", "at": [222, 387], "sprite": 24, "tip": 174},
+			{"open": "mission_info", "at": [380, 387], "sprite": 42, "tip": 175}
+		]},
+		{"name": "clear_mission", "picture": "clear", "labels": [
+			{"text": 147, "centre": [320, 104], "style": "gold"}
+		], "buttons": [
+			{"do": "confirm", "at": [222, 326], "sprite": 24, "tip": 176},
+			{"open": "mission_info", "at": [378, 326], "sprite": 42, "tip": 177}
+		]},
+		{"name": "play_movie", "picture": "movie", "buttons": []},
+		{"name": "win_movie", "picture": "movie", "buttons": []},
+		{"name": "win_movie_custom", "picture": "movie", "buttons": []},
+		{"name": "win_movie_network", "picture": "movie", "buttons": []},
+		{"name": "goodbye", "picture": "bye", "labels": [
+			{"text": 203, "centre": [320, 20], "style": "gold"},
+			{"text": 204, "centre": [320, 40], "style": "gold"},
+			{"text": 205, "centre": [320, 430], "style": "gold"},
+			{"text": 206, "centre": [320, 450], "style": "gold"}
+		], "buttons": []}
+	]
+}

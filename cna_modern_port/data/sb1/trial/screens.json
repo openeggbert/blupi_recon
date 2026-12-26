@@ -1,0 +1,15 @@
+{
+	"comment": "What the demos and the Valueware edition have no more than a locked button for.",
+	"locked": {
+		"players": [
+			{"do": "choose", "index": 1}, {"do": "choose", "index": 2}, {"do": "choose", "index": 3}, {"do": "choose", "index": 4},
+			{"do": "choose", "index": 5}, {"do": "choose", "index": 6}, {"do": "choose", "index": 7}, {"open": "load_game"}
+		],
+		"lobby": [{"do": "previous"}, {"do": "next"}],
+		"stop": [{"open": "save_game"}, {"open": "load_game_in_play"}],
+		"mission_info": [
+			{"open": "background"}, {"open": "mission_name"}, {"open": "music"}, {"do": "previous"}, {"do": "next"},
+			{"open": "export_mission"}, {"open": "import_mission"}
+		]
+	}
+}

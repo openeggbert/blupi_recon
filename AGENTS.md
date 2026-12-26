@@ -9,6 +9,14 @@ The Free API build (`freeapi/`, freeapi/README.md) compiles `src/` and `games/sb
 sibling Free API and Free Direct checkouts. What it lacks is fixed there or in `freeapi/compat/`, never in
 `src/` or `games/*/src/`.
 
+The other ports each live only in their own folder and only read the rest of the repository; never edit
+`src/`, `games/` or `port/` for them:
+- `cna_port/` (cna_port/README.md) compiles `src/`, `games/` and the SDL3 port's code unchanged on CNA.
+- `cna_modern_port/` (cna_modern_port/README.md) is a rewrite in modern C++ on CNA. Its tests compile the
+  historical source and `port/common/net/` unchanged and compare every tick, so a change there can break
+  them. Run its `ctest` after a change to its rules; test runs stay silent (`SDL_AUDIO_DRIVER=dummy`).
+- `js_port/` (js_port/README.md) is written by hand in JavaScript.
+
 Targets (`targets.json`, `tools/targets.py`, docs/MULTI_GAME.md): every build of the game is a matching
 target `game/edition/language`. `sb1/blupi/us` (BLUPI.EXE) is the primary one; every acceptance number
 refers to it, and tools default to it. Other targets are verified with `tools/verify.py --target` on the

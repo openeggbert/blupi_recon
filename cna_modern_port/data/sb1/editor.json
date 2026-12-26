@@ -1,0 +1,110 @@
+{
+"comment": "The build screen of the first game. Made by tools/derive_sb1_editor.py; see data/sb2/editor.json.",
+"groups": [
+	{"name": "eraser", "tools": [
+		{"name": "eraser", "button": 12, "tip": 1000, "type": "eraser"}
+	]},
+	{"name": "background", "tools": [
+		{"name": "tree", "button": 37, "tip": 2030, "type": "tiles", "variants": [20, 21, 22], "layer": "back", "brush": 2, "random": true, "borders": false},
+		{"name": "palmtree", "button": 35, "tip": 1023, "type": "tiles", "variants": [16, 17, 18, 19], "layer": "back", "brush": 2, "random": true, "borders": false},
+		{"name": "decorative_plant", "button": 38, "tip": 2072, "type": "tiles", "variants": [23, 24, 25], "layer": "back", "brush": 2, "random": true, "borders": false},
+		{"name": "marine_plant", "button": 75, "tip": 1042, "type": "tiles", "variants": [203], "layer": "back", "brush": 1, "borders": false},
+		{"name": "house", "button": 39, "tip": 2047, "type": "tiles", "variants": [26, 27], "layer": "back", "brush": 2, "random": true, "borders": false},
+		{"name": "mechanical_background", "button": 43, "tip": 1026, "type": "tiles", "variants": [28, 29, 30, 31], "layer": "back", "brush": 2, "random": true, "borders": false},
+		{"name": "kids_stuff_background", "button": 88, "tip": 1049, "type": "tiles", "variants": [45, 46, 47, 36, 37, 38, 39, 40, 41, 42, 43, 44], "layer": "back", "brush": 2, "random": true, "borders": false}
+	]},
+	{"name": "blocks", "lift_looks": 0, "tools": [
+		{"name": "square_rock", "button": 28, "tip": 2033, "type": "tiles", "variants": [153]},
+		{"name": "triangular_rock", "button": 65, "tip": 1032, "type": "tiles", "variants": [154, 155]},
+		{"name": "secret_rock", "button": 74, "tip": 1037, "type": "tiles", "variants": [185]},
+		{"name": "square_tech_blocks", "button": 6, "tip": 1001, "type": "tiles", "variants": [10, 2, 3, 4, 5, 6, 7, 8, 9, 1, 11, 12, 13, 14], "random": true},
+		{"name": "special_tech_blocks", "button": 7, "tip": 1002, "type": "tiles", "variants": [19, 20, 21, 23, 24, 25, 26, 27, 28, 29], "random": true},
+		{"name": "triangular_tech_blocks", "button": 8, "tip": 1003, "type": "tiles", "variants": [15, 16, 17, 18]},
+		{"name": "secret_tech_block", "button": 33, "tip": 1020, "type": "tiles", "variants": [73, 22]},
+		{"name": "mechanical_square", "button": 40, "tip": 1024, "type": "tiles", "variants": [78, 79, 80, 81, 82, 83, 84], "random": true},
+		{"name": "special_mechanical", "button": 41, "tip": 1025, "type": "tiles", "variants": [87, 88, 89, 90]},
+		{"name": "secret_mechanical", "button": 73, "tip": 1038, "type": "tiles", "variants": [85, 86]}
+	]},
+	{"name": "rocks", "lift_looks": 20, "tools": [
+		{"name": "furniture", "button": 64, "tip": 1031, "type": "tiles", "variants": [139, 140, 141, 142, 143], "random": true},
+		{"name": "wooden_wall", "button": 29, "tip": 1015, "type": "tiles", "variants": [41, 42, 43, 44, 45, 46, 47]},
+		{"name": "dream", "button": 31, "tip": 1017, "type": "tiles", "variants": [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67], "random": true},
+		{"name": "kids_stuff_square", "button": 86, "tip": 1047, "type": "tiles", "variants": [215, 216, 217, 218, 219, 220, 221, 222, 230, 231, 233, 234], "random": true},
+		{"name": "special_kids_stuff", "button": 87, "tip": 1048, "type": "tiles", "variants": [223, 224, 225, 226, 227, 228, 229, 232], "random": true},
+		{"name": "building_facade", "button": 71, "tip": 1039, "type": "tiles", "variants": [186, 187, 188, 189, 190, 191, 192], "random": true},
+		{"name": "roof", "button": 72, "tip": 1040, "type": "tiles", "variants": [193, 194, 195, 196, 197], "random": true},
+		{"name": "grass", "button": 45, "tip": 2038, "type": "tiles", "variants": [157]},
+		{"name": "support", "button": 36, "tip": 1021, "type": "tiles", "variants": [76, 77, 199, 198, 200, 201, 235, 236], "layer": "front"},
+		{"name": "invisible_block", "button": 85, "tip": 1022, "type": "tiles", "variants": [214]}
+	]},
+	{"name": "machines", "tools": [
+		{"name": "slow_lift", "button": 27, "tip": 1009, "type": "path", "kind": "lift", "ticks_per_cell": [20, 20], "wait": 20},
+		{"name": "normal_lift", "button": 26, "tip": 1010, "type": "path", "kind": "lift", "ticks_per_cell": [10, 10], "wait": 10},
+		{"name": "fast_lift", "button": 25, "tip": 1011, "type": "path", "kind": "lift", "ticks_per_cell": [6, 6], "wait": 3},
+		{"name": "fast_slow_lift", "button": 34, "tip": 1019, "type": "path", "kind": "lift", "ticks_per_cell": [5, 22], "wait": 2},
+		{"name": "wooden_case", "button": 23, "tip": 1013, "type": "object", "offset": [0, 0], "next": "after_the_look_there", "counter": "crates", "variants": [{"kind": "crate", "atlas": "object", "sprite": 32}, {"kind": "crate", "atlas": "object", "sprite": 33}, {"kind": "crate", "atlas": "object", "sprite": 34}], "borders": false, "dragged": false},
+		{"name": "secret_wooden_case", "button": 82, "tip": 1014, "type": "object", "offset": [0, 0], "next": "after_the_look_there", "counter": "crates", "variants": [{"kind": "crate", "atlas": "object", "sprite": 2}, {"kind": "crate", "atlas": "object", "sprite": 4}, {"kind": "crate", "atlas": "object", "sprite": 79}, {"kind": "crate", "atlas": "object", "sprite": 84}, {"kind": "crate", "atlas": "object", "sprite": 48}, {"kind": "crate", "atlas": "object", "sprite": 50}, {"kind": "crate", "atlas": "object", "sprite": 143}, {"kind": "crate", "atlas": "object", "sprite": 219}, {"kind": "crate", "atlas": "object", "sprite": 230}], "borders": false, "dragged": false},
+		{"name": "bulldozer", "button": 22, "tip": 1012, "type": "path", "kind": "bulldozer", "ticks_per_cell": [30, 30], "wait": 20, "atlas": "element", "sprite": 57},
+		{"name": "fish", "button": 61, "tip": 1030, "type": "path", "kind": "fish", "ticks_per_cell": [15, 15], "wait": 47, "atlas": "element", "sprite": 79},
+		{"name": "bird", "button": 66, "tip": 1033, "type": "path", "kind": "bird", "ticks_per_cell": [8, 8], "wait": 8, "atlas": "element", "sprite": 90},
+		{"name": "moving_bomb", "button": 60, "tip": 1029, "type": "path", "kind": "moving_bomb", "ticks_per_cell": [10, 10], "wait": 0, "atlas": "element", "sprite": 69},
+		{"name": "helicopter_enemy", "button": 101, "tip": 1059, "type": "path", "kind": "helicopter_enemy", "ticks_per_cell": [8, 8], "wait": 25, "atlas": "blupi_3", "sprite": 64},
+		{"name": "tank_enemy", "button": 105, "tip": 1060, "type": "path", "kind": "tank_enemy", "ticks_per_cell": [10, 10], "wait": 23, "atlas": "blupi_3", "sprite": 240}
+	]},
+	{"name": "useful_things", "tools": [
+		{"name": "chest", "button": 13, "tip": 1004, "type": "object", "variants": [{"kind": "treasure", "atlas": "element", "sprite": 0}], "offset": [2, 4]},
+		{"name": "egg", "button": 16, "tip": 1005, "type": "object", "variants": [{"kind": "egg", "atlas": "element", "sprite": 21}], "offset": [2, 8]},
+		{"name": "lollipop", "button": 81, "tip": 1046, "type": "object", "variants": [{"kind": "lollipop", "atlas": "element", "sprite": 136}], "offset": [2, 8]},
+		{"name": "shield", "button": 80, "tip": 1045, "type": "object", "variants": [{"kind": "shield", "atlas": "element", "sprite": 144}], "offset": [2, 8]},
+		{"name": "invisibility_potion", "button": 95, "tip": 1052, "type": "object", "variants": [{"kind": "invisibility_drink", "atlas": "element", "sprite": 178}], "offset": [2, 6]},
+		{"name": "glue_supply", "button": 94, "tip": 1051, "type": "object", "variants": [{"kind": "glue_ammo", "atlas": "element", "sprite": 177}], "offset": [2, 6]},
+		{"name": "recharging_device", "button": 99, "tip": 1054, "type": "object", "variants": [{"kind": "charger", "atlas": "object", "sprite": 238}], "offset": [0, 0]},
+		{"name": "start_1", "button": 11, "tip": 1055, "type": "start", "team": 0},
+		{"name": "start_2", "button": 102, "tip": 1056, "type": "start", "team": 1},
+		{"name": "start_3", "button": 103, "tip": 1057, "type": "start", "team": 2},
+		{"name": "start_4", "button": 104, "tip": 1058, "type": "start", "team": 3},
+		{"name": "goal", "button": 17, "tip": 1008, "type": "object", "variants": [{"kind": "goal", "atlas": "element", "sprite": 29}], "offset": [2, 4], "replaces": ["goal", "golden_key"]}
+	]},
+	{"name": "dangers", "tools": [
+		{"name": "bomb", "button": 14, "tip": 1006, "type": "object", "variants": [{"kind": "floor_bomb", "atlas": "element", "sprite": 12}], "offset": [2, 4]},
+		{"name": "hanging_bomb", "button": 15, "tip": 1007, "type": "object", "variants": [{"kind": "ceiling_bomb", "atlas": "element", "sprite": 48}], "offset": [2, 0]},
+		{"name": "lava", "button": 32, "tip": 1018, "type": "tiles", "variants": [68]},
+		{"name": "water", "button": 44, "tip": 2041, "type": "tiles", "variants": [91, 92]},
+		{"name": "fan", "button": 48, "tip": 1028, "type": "tiles", "variants": [126, 129, 132, 135]},
+		{"name": "wind", "button": 47, "tip": 1027, "type": "tiles", "variants": [110, 114, 118, 122]},
+		{"name": "bar_to_hang_from", "button": 62, "tip": 1041, "type": "tiles", "variants": [138]},
+		{"name": "spring", "button": 76, "tip": 1043, "type": "tiles", "variants": [211]},
+		{"name": "personal_bomb", "button": 98, "tip": 1053, "type": "object", "offset": [2, 6], "next": "after_the_one_there", "counter": "player_bombs", "variants": [{"kind": "player_bomb_1", "atlas": "blupi", "sprite": 257}, {"kind": "player_bomb_2", "atlas": "blupi_2", "sprite": 257}, {"kind": "player_bomb_3", "atlas": "blupi_3", "sprite": 257}, {"kind": "player_bomb_4", "atlas": "blupi_4", "sprite": 257}]},
+		{"name": "helicopter", "button": 30, "tip": 1016, "type": "object", "variants": [{"kind": "helicopter", "atlas": "element", "sprite": 68}], "offset": [2, 4]},
+		{"name": "skateboard", "button": 77, "tip": 1044, "type": "object", "variants": [{"kind": "skateboard", "atlas": "element", "sprite": 129}], "offset": [2, 5]},
+		{"name": "jeep", "button": 63, "tip": 2004, "type": "object", "variants": [{"kind": "jeep", "atlas": "element", "sprite": 89}], "offset": [2, 4]},
+		{"name": "glue_tank", "button": 91, "tip": 1050, "type": "object", "variants": [{"kind": "tank", "atlas": "element", "sprite": 167}], "offset": [2, 6]}
+	]},
+	{"name": "doors", "tools": [
+		{"name": "mission_doors", "button": 69, "tip": 1035, "type": "tiles", "variants": [182, 183]},
+		{"name": "world_doors", "button": 68, "tip": 1034, "type": "tiles", "variants": [158, 159, 160, 161, 162, 163, 164, 165, 174, 175, 176, 177, 178, 179, 180, 181, 184]},
+		{"name": "golden_key", "button": 70, "tip": 1036, "type": "object", "variants": [{"kind": "golden_key", "atlas": "element", "sprite": 125}], "offset": [2, 4], "replaces": ["goal", "golden_key"]}
+	]}
+],
+"lift_looks": {
+	"3 6": [29, 10, 2, 3, 4, 5, 6, 7, 8, 9, 1, 11, 12, 13, 14],
+	"4": [19, 20, 21, 23, 24, 28],
+	"5": [15, 16, 17, 18],
+	"7 9": [78, 79, 80, 81, 82, 83, 84],
+	"8": [87, 88, 89, 90],
+	"21": [41, 42, 43, 44, 45, 46, 47],
+	"22": [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
+	"23": [215, 216, 217, 218, 219, 220, 230, 231],
+	"24": [226, 227, 228, 229, 232],
+	"27": [157, 109, 108, 107],
+	"other": [153, 74, 75]
+},
+"borders": {
+	"families": [[153, 147, 148, 146, 40, 151, 150, 144, 39, 152, 149, 145, 38, 36, 37, 35], [153, 147, 148, 146, 40, 151, 150, 144, 39, 152, 149, 145, 38, 36, 37, 156], [75, 75, 155, 155, 75, 75, 155, 155, 74, 74, 154, 154, 75, 75, 155, 155], [157, 157, 157, 157, 109, 109, 109, 109, 108, 108, 108, 108, 107, 107, 107, 107], [202, 202, 138, 138, 202, 202, 138, 138, 202, 202, 138, 138, 202, 202, 138, 138]],
+	"looks": [{"tile": 35, "looks": [156, 35]}],
+	"coverings": [],
+	"joined_only_to_each_other": [],
+	"closed_sides": {"": "-1 32-34 110-125 139-143 202 182 183", "left right bottom": "68 92", "left right top": "19 21 25 26 28 45-47", "top bottom": "27 76 77 199 200", "top right": "15 16 75 89 90 155", "top left": "17 18 74 87 88 154", "right": "126", "left": "129", "bottom": "132 158-181", "top": "135 138", "left right": "107-109 157"},
+	"looks_stand_for_themselves": true
+}
+}

@@ -1,0 +1,10 @@
+{
+	"screens": [
+		{"name": "goodbye", "labels": [
+			{"text": 199, "centre": [320, 20]},
+			{"text": 200, "centre": [320, 40]},
+			{"text": 201, "centre": [320, 430]},
+			{"text": 202, "centre": [320, 450]}
+		]}
+	]
+}

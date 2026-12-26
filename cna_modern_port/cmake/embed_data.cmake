@@ -1,0 +1,20 @@
+# cmake -DDIR=<data directory> -DOUT=<file.cpp> -P embed_data.cmake
+# Writes every JSON file of a directory as a C++ string.
+file(GLOB_RECURSE files RELATIVE "${DIR}" "${DIR}/*.json")
+list(SORT files)
+set(code "// Generated from data/. Do not edit.\n#include \"data/embedded.h\"\nnamespace blupi {\nstd::string_view embedded_file(std::string_view name)\n{\n")
+foreach(name IN LISTS files)
+    file(READ "${DIR}/${name}" text)
+    # String literals have a length limit on some compilers: split into parts.
+    string(LENGTH "${text}" length)
+    set(parts "")
+    set(at 0)
+    while(at LESS length)
+        string(SUBSTRING "${text}" ${at} 8000 part)
+        string(APPEND parts "R\"~~~(${part})~~~\"\n")
+        math(EXPR at "${at} + 8000")
+    endwhile()
+    string(APPEND code "\tif (name == \"${name}\") return ${parts};\n")
+endforeach()
+string(APPEND code "\treturn {};\n}\n}\n")
+file(WRITE "${OUT}" "${code}")
